@@ -65,16 +65,24 @@ export const ui = {
     'footer.credit': 'An unofficial guide by Yunus Andreasson',
 
     'home.hero.eyebrow': 'Kosovo · the Dukagjin plain',
-    'home.hero.title': 'Gjakova, a city kept by its craftspeople',
+    'category.bazaar': 'Bazaar',
+    'category.mosque': 'Mosque',
+    'category.house': 'House',
+    'category.bridge': 'Bridge',
+    'category.museum': 'Museum',
+    'category.monument': 'Monument',
+    'category.tekke': 'Tekke',
+    'category.square': 'Square',
+    'category.nature': 'Nature',
+    'search.label': 'Search places',
+    'search.empty': 'No places found',
     'home.hero.lede':
-      'Walk the longest old bazaar in the Balkans, trace centuries of stone and timber, and meet the living culture of one of Kosovo’s most storied cities.',
-    'home.hero.cta.places': 'Explore the places',
-    'home.hero.cta.timeline': 'Follow the timeline',
+      'Follow the cobbled lanes of the Grand Bazaar to timber workshops, stone towers and the courtyards of old Gjakova.',
+    'home.hero.cta.places': 'Explore places',
+    'home.hero.cta.timeline': 'Explore history',
 
     'home.places.eyebrow': 'Where to begin',
-    'home.places.title': 'Places to know',
-    'home.places.lede':
-      'Guides to the landmarks that hold the city’s memory — from the Grand Bazaar to the kullas of the old quarters.',
+    'home.places.title': 'Featured places',
 
     'places.title': 'Places',
     'places.lede': 'Curated guides to the streets, mosques, houses and monuments of old Gjakova.',
@@ -145,16 +153,24 @@ export const ui = {
     'footer.credit': 'Një udhërrëfyes joizyrtar nga Yunus Andreasson',
 
     'home.hero.eyebrow': 'Kosovë · rrafshi i Dukagjinit',
-    'home.hero.title': 'Gjakova, një qytet i ruajtur nga mjeshtërit e tij',
+    'category.bazaar': 'Çarshi',
+    'category.mosque': 'Xhami',
+    'category.house': 'Shtëpi',
+    'category.bridge': 'Urë',
+    'category.museum': 'Muze',
+    'category.monument': 'Monument',
+    'category.tekke': 'Teqe',
+    'category.square': 'Shesh',
+    'category.nature': 'Natyrë',
+    'search.label': 'Kërko vende',
+    'search.empty': 'Nuk u gjet asnjë vend',
     'home.hero.lede':
-      'Shëtit çarshinë më të gjatë të vjetër në Ballkan, ndiq shekuj guri e druri dhe njih kulturën e gjallë të një prej qyteteve më të rrëfyera të Kosovës.',
+      'Ec rrugëve me kalldrëm të Çarshisë së Madhe dhe zbulo traditën shekullore të mjeshtërve në qytetin e vjetër të Kosovës perëndimore.',
     'home.hero.cta.places': 'Eksploro vendet',
     'home.hero.cta.timeline': 'Ndiq kronologjinë',
 
     'home.places.eyebrow': 'Ku të fillosh',
     'home.places.title': 'Vendet që duhen njohur',
-    'home.places.lede':
-      'Udhërrëfyes për pikat që ruajnë kujtesën e qytetit — nga Çarshia e Madhe te kullat e lagjeve të vjetra.',
 
     'places.title': 'Vendet',
     'places.lede':
@@ -226,16 +242,24 @@ export const ui = {
     'footer.credit': 'Ein inoffizieller Führer von Yunus Andreasson',
 
     'home.hero.eyebrow': 'Kosovo · die Dukagjin-Ebene',
-    'home.hero.title': 'Gjakova, eine Stadt, bewahrt von ihren Handwerkern',
+    'category.bazaar': 'Basar',
+    'category.mosque': 'Moschee',
+    'category.house': 'Haus',
+    'category.bridge': 'Brücke',
+    'category.museum': 'Museum',
+    'category.monument': 'Denkmal',
+    'category.tekke': 'Tekke',
+    'category.square': 'Platz',
+    'category.nature': 'Natur',
+    'search.label': 'Orte suchen',
+    'search.empty': 'Keine Orte gefunden',
     'home.hero.lede':
-      'Erkunden Sie den längsten alten Basar des Balkans, folgen Sie Jahrhunderten aus Stein und Holz und begegnen Sie der lebendigen Kultur einer der geschichtsträchtigsten Städte des Kosovo.',
+      'Schlendern Sie über das Kopfsteinpflaster des Großen Basars und entdecken Sie jahrhundertealte Handwerkskunst in der Altstadt im Westen des Kosovo.',
     'home.hero.cta.places': 'Orte entdecken',
     'home.hero.cta.timeline': 'Der Zeitleiste folgen',
 
     'home.places.eyebrow': 'Wo beginnen',
     'home.places.title': 'Orte, die man kennen sollte',
-    'home.places.lede':
-      'Führer zu den Wahrzeichen, die das Gedächtnis der Stadt bewahren — vom Großen Basar bis zu den Kullas der alten Viertel.',
 
     'places.title': 'Orte',
     'places.lede':
@@ -308,16 +332,24 @@ export const ui = {
     'footer.credit': 'Yunus Andreasson tarafından gayriresmî bir rehber',
 
     'home.hero.eyebrow': 'Kosova · Dukagjin Ovası',
-    'home.hero.title': 'Gjakova, zanaatkârlarının koruduğu bir şehir',
+    'category.bazaar': 'Çarşı',
+    'category.mosque': 'Cami',
+    'category.house': 'Ev',
+    'category.bridge': 'Köprü',
+    'category.museum': 'Müze',
+    'category.monument': 'Anıt',
+    'category.tekke': 'Tekke',
+    'category.square': 'Meydan',
+    'category.nature': 'Doğa',
+    'search.label': 'Yer ara',
+    'search.empty': 'Yer bulunamadı',
     'home.hero.lede':
-      'Balkanlar’ın en uzun eski çarşısında yürüyün, yüzyıllar boyu süren taş ve ahşabın izini sürün ve Kosova’nın en çok hikâyesi olan şehirlerinden birinin yaşayan kültürüyle tanışın.',
+      'Büyük Çarşı’nın arnavut kaldırımlı sokaklarında yürüyün ve Kosova’nın batısındaki eski şehirde yüzyıllık zanaat geleneklerini keşfedin.',
     'home.hero.cta.places': 'Yerleri keşfedin',
     'home.hero.cta.timeline': 'Zaman çizelgesini izleyin',
 
     'home.places.eyebrow': 'Nereden başlamalı',
     'home.places.title': 'Bilinmesi gereken yerler',
-    'home.places.lede':
-      'Şehrin hafızasını taşıyan simge yapılara rehberler — Büyük Çarşı’dan eski mahallelerin kullalarına dek.',
 
     'places.title': 'Yerler',
     'places.lede':
@@ -389,16 +421,24 @@ export const ui = {
     'footer.credit': 'En inofficiell guide av Jonas Andreasson',
 
     'home.hero.eyebrow': 'Kosovo · Dukagjin-slätten',
-    'home.hero.title': 'Gjakova, en stad som bevarats av sina hantverkare',
+    'category.bazaar': 'Basar',
+    'category.mosque': 'Moské',
+    'category.house': 'Hus',
+    'category.bridge': 'Bro',
+    'category.museum': 'Museum',
+    'category.monument': 'Monument',
+    'category.tekke': 'Tekke',
+    'category.square': 'Torg',
+    'category.nature': 'Natur',
+    'search.label': 'Sök platser',
+    'search.empty': 'Inga platser hittades',
     'home.hero.lede':
-      'Vandra Balkans längsta gamla basar, följ sekler av sten och timmer och möt den levande kulturen i en av Kosovos mest omskrivna städer.',
+      'Vandra längs Stora basarens kullerstensgator och upptäck århundraden av hantverk i gamla stan i västra Kosovo.',
     'home.hero.cta.places': 'Utforska platserna',
     'home.hero.cta.timeline': 'Följ tidslinjen',
 
     'home.places.eyebrow': 'Var du börjar',
     'home.places.title': 'Platser att känna till',
-    'home.places.lede':
-      'Guider till de landmärken som bär stadens minne — från Stora basaren till de gamla kvarterens kullor.',
 
     'places.title': 'Platser',
     'places.lede':

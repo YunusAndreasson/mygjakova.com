@@ -63,40 +63,40 @@ const relatedMarkers = relatedPlaces
     </a>
   </div>
 
-  <div class="wrap">
-    {
-      hero ? (
-        <OptimizedImage
-          src={hero}
-          alt={heroAlt ?? title}
-          priority
-          ratio="16 / 9"
-          sizes="(min-width: 1200px) 72rem, 100vw"
-          widths={[768, 1200, 1600, 1920]}
-          class="guide__hero"
-          transition:name={`place-${slug}`}
-        />
-      ) : (
-        <PlaceholderPlate
-          title={title}
-          category={category}
-          aspect="16 / 9"
-          framed
-          label={false}
-          transitionName={`place-${slug}`}
-        />
-      )
-    }
+  <div class="wrap guide__intro">
+    <header class="guide__head">
+      <p class="guide__meta">
+        <span class="guide__cat">{t(`category.${category}`)}</span>
+        {era && <span class="guide__era">{era}</span>}
+      </p>
+      <h1 class="guide__title">{title}</h1>
+      <p class="guide__summary">{summary}</p>
+    </header>
+    <div>
+      {
+        hero ? (
+          <OptimizedImage
+            src={hero}
+            alt={heroAlt ?? title}
+            priority
+            sizes="(min-width: 900px) 46vw, 90vw"
+            widths={[768, 1200, 1600, 1920]}
+            class="guide__hero"
+            transition:name={`place-${slug}`}
+          />
+        ) : (
+          <PlaceholderPlate
+            title={title}
+            category={category}
+            aspect="16 / 9"
+            framed
+            label={false}
+            transitionName={`place-${slug}`}
+          />
+        )
+      }
+    </div>
   </div>
-
-  <header class="wrap guide__head">
-    <p class="guide__meta">
-      <span class="guide__cat">{category}</span>
-      {era && <span class="guide__era">{era}</span>}
-    </p>
-    <h1 class="guide__title">{title}</h1>
-    <p class="guide__summary">{summary}</p>
-  </header>
 
   <div class="wrap guide__layout">
     <div class="prose prose--lead guide__content">
@@ -157,16 +157,19 @@ const relatedMarkers = relatedPlaces
   .guide__back:hover {
     color: var(--color-terracotta-600);
   }
-  .guide__hero {
+  .guide__intro {
+    display: grid;
+    align-items: center;
+    gap: var(--space-xl);
+    margin-block: 1rem var(--space-3xl);
+  }
+  @media (min-width: 900px) {
+    .guide__intro { grid-template-columns: 1fr 1.15fr; }
+  }
+  .guide__intro :global(.guide__hero) {
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lift);
-    aspect-ratio: 16 / 9;
-  }
-  .guide__head {
-    /* No inline-size cap on the header block itself: it is also a .wrap, whose
-       auto margins would centre a capped block and break the shared left edge.
-       The title and summary carry their own measures below instead. */
-    padding-block: var(--space-section) var(--space-lg);
+    aspect-ratio: 5 / 4;
   }
   .guide__meta {
     display: flex;

@@ -13,8 +13,6 @@ interface Props {
   /** Mark above-the-fold images to skip lazy-loading and hint the browser. */
   priority?: boolean;
   class?: string;
-  /** CSS aspect-ratio for the crop frame, e.g. "16 / 10". */
-  ratio?: string;
 }
 
 const {
@@ -25,14 +23,12 @@ const {
   loading,
   priority = false,
   class: className,
-  ratio,
 } = Astro.props;
 
 const resolvedLoading = loading ?? (priority ? 'eager' : 'lazy');
-const style = ratio ? `aspect-ratio:${ratio}` : undefined;
 ---
 
-<figure class:list={['oimg', className]} style={style}>
+<figure class:list={['oimg', className]}>
   <Image
     src={src}
     alt={alt}

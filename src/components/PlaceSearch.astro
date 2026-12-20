@@ -1,0 +1,68 @@
+---
+import { entrySlug, getPlaces } from '~/lib/collections';
+import { localizedPath, useTranslations, type Locale } from '~/i18n/utils';
+import Icon from './Icon.astro';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const places = await getPlaces(lang);
+---
+<button class="open-search" type="button" aria-label={t('search.label')} aria-haspopup="dialog"><Icon name="search" size={23}/></button>
+<dialog aria-label={t('search.label')} closedby="any" id="place-search">
+  <form method="dialog">
+    <Icon name="search"/>
+    <input type="search" placeholder={t('search.label')} aria-label={t('search.label')} autofocus />
+    <button type="button" class="dismiss" aria-label={t('a11y.close')}><Icon name="close"/></button>
+  </form>
+  <div class="results">
+    {places.map(place => <a data-address={place.data.address} href={localizedPath(lang, '/places/'+entrySlug(place.id))}>{place.data.title}<Icon name="arrow"/></a>)}
+    <p hidden role="status">{t('search.empty')}</p>
+  </div>
+</dialog>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const dialog = document.querySelector<HTMLDialogElement>('#place-search');
+    const trigger = document.querySelector<HTMLButtonElement>('.open-search');
+    if (!dialog || !trigger) return;
+    const input = dialog.querySelector('input')!;
+    const fold = (text: string) => text.toLocaleLowerCase(document.documentElement.lang)
+      .normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
+    const results = [...dialog.querySelectorAll('a')];
+    input.oninput = () => {
+      const query = fold(input.value.trim());
+      for (const link of results) {
+        link.hidden = !fold(link.textContent + ' ' + (link.dataset.address ?? '')).includes(query);
+      }
+      dialog.querySelector('p')!.hidden = results.some(link => !link.hidden);
+    };
+    dialog.querySelector('.results')!.addEventListener('click', event => {
+      if ((event.target as Element).closest('a')) dialog.close();
+    });
+    trigger.onclick = () => dialog.showModal();
+    dialog.querySelector<HTMLButtonElement>('.dismiss')!.onclick = () => dialog.close();
+    dialog.querySelector('form')!.onsubmit = event => {
+      event.preventDefault();
+      results.find(link => !link.hidden)?.click();
+    };
+  });
+</script>
+<style>
+  button { display: grid; place-items: center; cursor: pointer; inline-size: 44px; block-size: 44px; }
+  dialog {
+    margin: 12svh auto auto;
+    border-radius: 1rem;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    inline-size: min(92vw, 36rem);
+    max-block-size: 75svh;
+  }
+  dialog::backdrop { background: #180e0899; backdrop-filter: blur(5px); }
+  form, a:not([hidden]) { display: flex; align-items: center; gap: .75rem; }
+  form { position: sticky; inset-block-start: 0; background: inherit; padding: 1rem; border-block-end: 1px solid var(--color-line); }
+  input { flex: 1; min-inline-size: 0; padding: .5rem; font-size: 1.15rem; }
+  .results { padding: .6rem; }
+  a, p { padding: .8rem 1rem; font-family: var(--font-display); font-size: 1.15rem; }
+  a { justify-content: space-between; text-decoration: none; border-radius: .6rem; }
+  a:hover, a:focus-visible { background: var(--color-sand-200); }
+</style>

@@ -29,7 +29,7 @@
 
   /* --- Warm neutral ramp: paper → ink ------------------------------------ */
   --color-sand-50: #fbf7ee;
-  --color-sand-100: #f6f1e7;
+  --color-sand-100: #faf7f0;
   --color-sand-200: #ece3d2;
   --color-sand-300: #e8e2d5; /* "stone" */
   --color-sand-400: #d6c9b2;
@@ -46,8 +46,8 @@
   --color-terracotta-200: #eab9a3;
   --color-terracotta-300: #dd9474;
   --color-terracotta-400: #c9714a;
-  --color-terracotta-500: #b4552d; /* brand */
-  --color-terracotta-600: #9a4624;
+  --color-terracotta-500: #ba4826; /* brand */
+  --color-terracotta-600: #a33c1c;
   --color-terracotta-700: #7c381d;
   --color-terracotta-800: #5f2c18;
 
@@ -101,8 +101,8 @@
    ========================================================================== */
 @layer base {
   :root {
-    --page-max: 76rem;
-    --gutter: clamp(1.25rem, 0.5rem + 3vw, 4rem);
+    --page-max: 88rem;
+    --gutter: clamp(1.25rem, 6vw, 6rem);
     color-scheme: light;
 
     /* Inline-start as a physical keyword for properties that take no logical
@@ -141,7 +141,7 @@
     --gap-body: var(--space-sm);
 
     /* Sticky header height — single source for every offset that aligns to it. */
-    --header-h: 4.25rem;
+    --header-h: clamp(4.25rem, 6vw, 5.5rem);
 
     /* Request-free paper grain (inline SVG noise). Layered very faintly under
        the content to give the warm paper a tactile surface — never a pattern. */
@@ -208,7 +208,7 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.06;
     letter-spacing: -0.015em;
     text-wrap: balance;
@@ -311,7 +311,7 @@
   .card-grid {
     display: grid;
     gap: var(--gap-card);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(30%, 18rem)), 1fr));
   }
 
   /* Uppercase tracked label used above headings */
@@ -457,7 +457,7 @@
     [data-reveal] {
       animation: reveal-in linear both;
       animation-timeline: view();
-      animation-range: entry 5% entry 38%;
+      animation-range: entry 0% entry 16%;
     }
   }
 }

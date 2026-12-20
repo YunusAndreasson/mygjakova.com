@@ -11,16 +11,42 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const places = await getPlaces(lang);
+const categories = [...new Set(places.map(place => place.data.category))];
 ---
 
-<PageHeader eyebrow={t('nav.places')} title={t('places.title')} lede={t('places.lede')} />
+<PageHeader eyebrow={t('site.name')} title={t('places.title')} lede={t('places.lede')} />
 
-<section class="wrap card-grid places" data-reveal>
+<div class="wrap filters" hidden role="group" aria-label={t('places.title')}>
+  <button data-filter="" aria-pressed="true">{t('places.backToPlaces')}</button>
+  {categories.map(category => <button data-filter={category} aria-pressed="false">{t(`category.${category}`)}</button>)}
+</div>
+<section class="wrap card-grid places">
   {places.map((place, i) => <PlaceCard place={place} lang={lang} priority={i < 2} />)}
 </section>
 
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const filters = document.querySelector<HTMLElement>('.filters');
+    if (!filters) return;
+    filters.hidden = false;
+    const buttons = filters.querySelectorAll('button');
+    const cards = document.querySelectorAll<HTMLElement>('.places [data-category]');
+    buttons.forEach(button => {
+      button.onclick = () => {
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        const category = button.dataset.filter;
+        cards.forEach(card => { card.hidden = !!category && card.dataset.category !== category; });
+      };
+    });
+  });
+</script>
 <style>
+  .filters:not([hidden]) { display:flex; flex-wrap:wrap; gap:.5rem; margin-block-end: 2rem; }
+  button { padding: .65rem 1.1rem; border: 1px solid var(--color-sand-400); border-radius: 2rem; cursor: pointer; font-weight: 550; }
+  button:hover { border-color: var(--color-terracotta-600); }
+  button[aria-pressed=true] { background: var(--color-ink); color: white; }
   .places {
+    row-gap: 3rem;
     padding-block-end: var(--space-xl);
   }
 </style>

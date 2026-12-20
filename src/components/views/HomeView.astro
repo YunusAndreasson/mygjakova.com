@@ -1,9 +1,10 @@
 ---
 import OptimizedImage from '~/components/OptimizedImage.astro';
-import PlaceholderPlate from '~/components/PlaceholderPlate.astro';
+import cityCenter from '~/assets/photos/ownCityCenter.jpg';
+import Icon from '~/components/Icon.astro';
 import PlaceCard from '~/components/PlaceCard.astro';
 import Ornament from '~/components/Ornament.astro';
-import { getPlaces, getTimeline } from '~/lib/collections';
+import { entrySlug, getPlaces, getTimeline } from '~/lib/collections';
 import { useTranslations, localizedPath, type Locale } from '~/i18n/utils';
 
 interface Props {
@@ -17,7 +18,8 @@ const places = await getPlaces(lang);
 const featured = [...places]
   .sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
   .slice(0, 3);
-const lead = featured[0];
+const slides = ['grand-bazaar', 'hadum-mosque', 'terzi-bridge', 'accursed-mountains']
+  .flatMap(slug => places.filter(place => place.data.hero && entrySlug(place.id) === slug));
 const timeline = await getTimeline(lang);
 // The home page only *teases* the timeline: show the opening of the story and
 // send readers to /timeline for the full arc, rather than listing every event.
@@ -25,55 +27,76 @@ const timelineTeaser = timeline.slice(0, 6);
 ---
 
 <section class="hero">
-  <div class="wrap hero__grid">
-    <div class="hero__text">
-      <p class="eyebrow">{t('home.hero.eyebrow')}</p>
-      <h1 class="hero__title">{t('home.hero.title')}</h1>
-      <p class="hero__lede">{t('home.hero.lede')}</p>
-      <div class="hero__cta">
-        <a class="btn btn--primary" href={localizedPath(lang, '/places')}>
-          {t('home.hero.cta.places')}
-        </a>
-        <a class="btn btn--ghost" href={localizedPath(lang, '/timeline')}>
-          {t('home.hero.cta.timeline')}
-        </a>
+  <div class="art">
+    {slides.map(({data}, i) => data.hero && (
+      <div class="scene" aria-hidden={i !== 0}>
+        <OptimizedImage src={data.hero} alt={data.heroAlt ?? data.title}
+          widths={[768, 1200, 1672]} sizes="(max-width: 700px) 140vh, 115vw" priority={i === 0}/>
+      </div>
+    ))}
+  </div>
+  <div class="wrap hero__inner">
+    <div class="intro">
+      <p class="eyebrow"><Ornament variant="seal" />{t('home.hero.eyebrow')}</p>
+      <h1>{t('site.name')}</h1>
+      <p class="lede">{t('home.hero.lede')}</p>
+      <div class="links">
+        <a href={localizedPath(lang, '/places')}>{t('home.hero.cta.places')}<Icon name="arrow" /></a>
+        <a href={localizedPath(lang, '/timeline')}><Icon name="history" />{t('home.hero.cta.timeline')}</a>
       </div>
     </div>
-    <div class="hero__media">
-      {
-        lead?.data.hero ? (
-          <OptimizedImage
-            src={lead.data.hero}
-            alt={lead.data.heroAlt ?? lead.data.title}
-            priority
-            sizes="(min-width: 900px) 34rem, 100vw"
-            widths={[640, 960, 1280, 1672]}
-            class="hero__img"
-          />
-        ) : (
-          <PlaceholderPlate
-            title={lead?.data.title ?? t('site.name')}
-            kind={lead?.data.category}
-            category={lead?.data.category}
-            aspect="4 / 5"
-            framed
-          />
-        )
-      }
+    {slides.length > 0 && <div class="rail">
+      {slides.length > 1 && <div class="controls" hidden>
+        <button aria-label={t('gallery.prev')}><Icon name="back" /></button>
+        <button aria-label={t('gallery.next')}><Icon name="arrow" /></button>
+        <span class="counter" aria-hidden="true"><b>01</b><span class="track">{slides.map((_,i) => <i class:list={{active:i===0}} />)}</span>{String(slides.length).padStart(2,'0')}</span>
+      </div>}
+      <div class="captions" aria-live="polite">
+        {slides.map((place,i) => <a hidden={i!==0} href={localizedPath(lang,'/places/'+entrySlug(place.id))}><Icon name="pin" size={18}/>{place.data.title}</a>)}
+      </div>
+    </div>}
+  </div>
+</section>
+<section class="section wrap">
+  <header class="section__head">
+    <div>
+      <p class="eyebrow"><Ornament variant="seal" tone="terracotta"/>{t('home.places.eyebrow')}</p>
+      <h2>{t('home.places.title')}</h2>
     </div>
+    <a href={localizedPath(lang, '/places')}>{t('places.backToPlaces')} <Icon name="arrow" /></a>
+  </header>
+  <div class="card-grid">
+    {featured.map(place => <PlaceCard place={place} lang={lang} />)}
   </div>
 </section>
 
-<section class="section wrap" data-reveal>
-  <header class="section__head">
-    <p class="eyebrow">{t('home.places.eyebrow')}</p>
-    <h2 class="section__title">{t('home.places.title')}</h2>
-    <p class="section__lede">{t('home.places.lede')}</p>
-  </header>
-  <div class="card-grid">
-    {featured.map((place, i) => <PlaceCard place={place} lang={lang} priority={i === 0} />)}
-  </div>
-</section>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const controls = document.querySelector<HTMLElement>('.hero .controls');
+    if (!controls) return;
+    const scenes = document.querySelectorAll('.hero .scene');
+    const links = document.querySelectorAll<HTMLAnchorElement>('.captions a');
+    const bars = controls.querySelectorAll('i');
+    let index = 0;
+    controls.hidden = false;
+    controls.querySelectorAll('button').forEach((button, direction) => {
+      button.onclick = async () => {
+        index = (index + (direction ? 1 : -1) + scenes.length) % scenes.length;
+        const target = index;
+        const image = scenes[target].querySelector('img')!;
+        image.loading = 'eager';
+        await image.decode().catch(() => {});
+        if (target !== index) return;
+        scenes.forEach((scene, i) => {
+          scene.ariaHidden = String(i !== index);
+          links[i].hidden = i !== index;
+          bars[i].classList.toggle('active', i === index);
+        });
+        controls.querySelector('b')!.textContent = String(index + 1).padStart(2, '0');
+      };
+    });
+  });
+</script>
 
 {
   timeline.length > 0 && (
@@ -101,71 +124,122 @@ const timelineTeaser = timeline.slice(0, 6);
   )
 }
 
+<section class="wrap visit">
+  <OptimizedImage src={cityCenter} alt="" sizes="(min-width: 760px) 42vw, 90vw" />
+  <div>
+    <p class="eyebrow"><Ornament variant="seal" tone="terracotta"/>{t('nav.visit')}</p>
+    <h2>{t('visit.title')}</h2>
+    <p class="visit__copy">{t('visit.description')}</p>
+    <a class="teaser__cta" href={localizedPath(lang, '/visit')}>{t('visit.title')} <Icon name="arrow" /></a>
+  </div>
+</section>
 <style>
-  /* Hero */
+  .visit { display:grid; gap: clamp(2rem, 6vw, 6rem); align-items:center; margin-block-start: var(--space-section); }
+  .visit :global(.oimg) { aspect-ratio: 1.5; border-radius: .85rem; }
+  .visit__copy { margin-block: 1rem; max-inline-size: 46ch; font-size: 1.12rem; }
+  .visit a { display:inline-flex; gap: .75rem; align-items:center; }
+  .teaser__cta:hover { text-decoration: underline; }
+  @media (min-width: 760px) {
+    .visit { grid-template-columns: 1fr 1fr; }
+    .teaser .wrap { display:grid; grid-template-columns: 2fr 3fr; column-gap: 3rem; grid-template-rows: auto 1fr; align-items:start; }
+    .teaser__list { grid-column: 2; grid-row: 1 / 3; }
+  }
   .hero {
-    padding-block: var(--space-section-lg);
-  }
-  .hero__grid {
-    display: grid;
-    gap: var(--gap-grid-lg);
-    align-items: center;
-  }
-  @media (min-width: 900px) {
-    .hero__grid {
-      grid-template-columns: 1.05fr 0.95fr;
-    }
-  }
-  .hero__title {
-    font-size: var(--text-hero);
-    line-height: var(--text-hero--line-height);
-    letter-spacing: var(--text-hero--letter-spacing);
-    margin-block: var(--space-md) var(--space-lg);
-    /* Let the grid column govern the measure — a tight ch-cap here left a big
-       empty gap to the right of the wrapped title. */
-    text-wrap: balance;
-  }
-  .hero__lede {
-    font-family: var(--font-serif);
-    font-size: 1.2rem;
-    line-height: 1.6;
-    color: var(--color-sand-700);
-    max-inline-size: var(--measure-head);
-  }
-  .hero__cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-    margin-block-start: var(--space-xl);
-  }
-  .hero__media {
     position: relative;
+    isolation: isolate;
+    background: #302013;
+    color: white;
   }
-  /* Real illustration in the hero — match the framed plate's rounded, lifted look.
-     The 16:9 source is cover-cropped to the portrait frame (centred on the arcade). */
-  .hero__media :global(.hero__img) {
-    aspect-ratio: 4 / 5;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lift);
+  .art, .scene, .art::after {
+    position: absolute;
+    inset: 0;
   }
-
-  /* Section heading */
-  .section {
-    padding-block: var(--space-section);
+  .art { z-index: -1; overflow: clip; }
+  .scene {
+    inset-inline-start: -1%;
+    inline-size: 122%;
+    transition: opacity .45s ease, display .45s allow-discrete;
   }
-  .section__head {
-    max-inline-size: var(--measure-head);
-    margin-block-end: var(--space-2xl);
+  .scene[aria-hidden=true] { opacity: 0; display: none; }
+  @starting-style { .scene[aria-hidden=false]:not(:first-child) { opacity: 0; } }
+  .scene :global(.oimg) { block-size: 100%; }
+  .scene :global(img) { object-position: 50% 53%; }
+  .art::after {
+    content: "";
+    background:
+      linear-gradient(180deg, #1d1009c7, transparent 32%, transparent 62%, #180e07b8),
+      linear-gradient(90deg, #1b1009ec, #201309c9 32%, #26150722 66%, #1e0e0412);
   }
-  .section__title {
-    font-size: var(--text-display);
-    line-height: var(--text-display--line-height);
-    margin-block: var(--space-sm);
+  .hero__inner {
+    min-block-size: clamp(38rem, 76svh, 52rem);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding-block: var(--header-h) 2.25rem;
   }
-  .section__lede {
-    font-family: var(--font-serif);
-    font-size: 1.1rem;
-    color: var(--color-sand-700);
+  .intro { align-self: center; padding-block: 4rem; }
+  .eyebrow, .links, .rail, .controls:not([hidden]), .counter, .captions a:not([hidden]), .section__head, .section__head a {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .eyebrow :global(svg) { margin-inline: 0; inline-size: 1.35rem; block-size: 1.35rem; }
+  .intro .eyebrow, .intro :global(.ornament) { color: #ffda97; }
+  h1 { font-size: clamp(4rem, 10.2vw, 9.5rem); font-weight: 450; letter-spacing: -.06em; line-height: 1.08; margin-inline-start: -.04em; }
+  .lede {
+    max-inline-size: 30rem;
+    margin-block: 1rem 2rem;
+    font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .links { flex-wrap: wrap; gap: 1rem; }
+  .links a, button {
+    border-radius: 99rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    padding: .9rem 1.45rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: #b94320;
+    transition: background .2s, color .2s;
+    cursor: pointer;
+  }
+  .links a + a, button { background: #21140845; border: 1px solid #ffffff94; }
+  .links a:hover, button:hover { color: var(--color-ink); background: var(--color-paper); }
+  .hero :focus-visible { outline-color: white; }
+  .rail, .section__head { justify-content: space-between; }
+  button { padding: 0; inline-size: 2.8rem; block-size: 2.8rem; }
+  .counter { margin-inline-start: .8rem; font-size: .85rem; font-variant-numeric: tabular-nums; color: #ffffffc9; }
+  b { color: white; }
+  .track { display: flex; inline-size: 8rem; }
+  i { flex: 1; background: #ffffff52; block-size: 2px; }
+  i.active { background: white; }
+  .captions a { text-decoration: none; font-weight: 500; padding-block: .6rem; }
+  .captions a:hover, .section__head a:hover { text-decoration: underline; }
+  .section { padding-block: clamp(2.5rem, 4vw, 4rem) var(--space-section); }
+  .section__head { align-items: end; margin-block-end: 1.8rem; }
+  h2 { font-size: clamp(2rem, 3.8vw, 3.5rem); margin-block-start: .5rem; letter-spacing: -.04em; }
+  .section__head a { flex-shrink: 0; text-decoration: none; font-weight: 600; color: var(--color-terracotta-600); padding-block: .4rem; }
+  @media (max-width: 700px) {
+    .hero__inner { min-block-size: clamp(36rem, 79svh, 44rem); padding-block-end: 1.4rem; }
+    .scene { inline-size: 100%; inset-inline: 0; }
+    .art::after { background: linear-gradient(#1b1009b8, #24140599 32%, #1b0f06ad 50%, #1b1009db); }
+    .intro { padding-block: 3rem 2rem; }
+    h1 { font-size: 21vw; }
+    .counter { display: none; }
+    .links a { max-inline-size: 100%; }
+    .rail { gap: .75rem; }
+    .links { gap: .6rem; }
+    .links a { padding: .8rem 1rem; font-size: .9rem; gap: .45rem; }
+    .captions a { font-size: .9rem; text-align: end; }
+    .section__head { flex-wrap: wrap; }
+    .eyebrow { font-size: .69rem; }
+  }
+  @media (max-width: 380px) {
+    .links a { padding-inline: .75rem; font-size: .85rem; }
+    .links :global(svg) { display:none; }
   }
   /* Star separator between the cards and the timeline band: give it symmetric
      air so it floats on the paper instead of hugging the band's top edge. */
@@ -177,8 +251,7 @@ const timelineTeaser = timeline.slice(0, 6);
     position: relative;
     isolation: isolate;
     background: var(--color-sand-200);
-    /* Lighter top pad — the star rule above already leads into the band. */
-    padding-block: var(--space-lg) var(--space-section);
+    padding-block: var(--space-section);
     /* Top edge is carried by the star divider above; keep only the lower rule. */
     border-block-end: 1px solid var(--color-line);
   }
@@ -208,7 +281,7 @@ const timelineTeaser = timeline.slice(0, 6);
   }
   .teaser__item {
     display: grid;
-    grid-template-columns: 7rem 1fr;
+    grid-template-columns: clamp(4.5rem, 14vw, 7rem) 1fr;
     gap: var(--space-lg);
     align-items: baseline;
     padding-block: var(--space-md);
