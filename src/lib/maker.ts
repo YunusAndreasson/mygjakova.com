@@ -1,4 +1,4 @@
-import type { Locale } from '~/i18n/utils';
+import { type Locale, useTranslations } from '~/i18n/utils';
 
 /**
  * The maker's identity, in one place.
@@ -21,5 +21,14 @@ export function makerCredit(lang: Locale) {
     author: makerName(lang),
     source: '@andreasson.photo',
     url: MAKER_INSTAGRAM,
+  };
+}
+
+/** Credit the underlying photograph separately from its generated interpretation. */
+export function illustrationCredit(lang: Locale) {
+  const t = useTranslations(lang);
+  return {
+    source: `${t('art.credit')} ${makerName(lang)}`,
+    url: MAKER_URL,
   };
 }

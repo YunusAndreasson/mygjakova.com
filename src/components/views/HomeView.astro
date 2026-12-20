@@ -1,6 +1,8 @@
 ---
 import OptimizedImage from '~/components/OptimizedImage.astro';
-import cityCenter from '~/assets/photos/ownCityCenter.jpg';
+import river from '~/assets/illustrations/river-and-clock-tower.png';
+import Figure from '~/components/Figure.astro';
+import { illustrationCredit } from '~/lib/maker';
 import Icon from '~/components/Icon.astro';
 import PlaceCard from '~/components/PlaceCard.astro';
 import Ornament from '~/components/Ornament.astro';
@@ -125,17 +127,23 @@ const timelineTeaser = timeline.slice(0, 6);
 }
 
 <section class="wrap visit">
-  <OptimizedImage src={cityCenter} alt="" sizes="(min-width: 760px) 42vw, 90vw" />
+  <Figure
+    src={river}
+    alt={t('art.river')}
+    credit={illustrationCredit(lang)}
+    widths={[400, 640, 960, 1280, 1536]}
+    sizes="(min-width: 1408px) 35rem, (min-width: 760px) 41vw, 90vw"
+  />
   <div>
     <p class="eyebrow"><Ornament variant="seal" tone="terracotta"/>{t('nav.visit')}</p>
     <h2>{t('visit.title')}</h2>
     <p class="visit__copy">{t('visit.description')}</p>
-    <a class="teaser__cta" href={localizedPath(lang, '/visit')}>{t('visit.title')} <Icon name="arrow" /></a>
+    <a class="teaser__cta" href={localizedPath(lang, '/visit')}>{t('home.visit.cta')} <Icon name="arrow" /></a>
   </div>
 </section>
 <style>
   .visit { display:grid; gap: clamp(2rem, 6vw, 6rem); align-items:center; margin-block-start: var(--space-section); }
-  .visit :global(.oimg) { aspect-ratio: 1.5; border-radius: .85rem; }
+  .visit :global(.figure__img) { inline-size: 100%; box-shadow: none; border-radius: .85rem; }
   .visit__copy { margin-block: 1rem; max-inline-size: 46ch; font-size: 1.12rem; }
   .visit a { display:inline-flex; gap: .75rem; align-items:center; }
   .teaser__cta:hover { text-decoration: underline; }

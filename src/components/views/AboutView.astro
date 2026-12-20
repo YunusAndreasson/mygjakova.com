@@ -5,9 +5,9 @@ import Ornament from '~/components/Ornament.astro';
 import Figure from '~/components/Figure.astro';
 import FactsPanel from '~/components/FactsPanel.astro';
 import manuscript from '~/assets/photos/evliyaMs.jpg';
-import cityCenter from '~/assets/photos/ownCityCenter.jpg';
+import steps from '~/assets/illustrations/old-town-steps.png';
 import { useTranslations, localizedPath, type Locale } from '~/i18n/utils';
-import { MAKER_URL, makerCredit, makerName } from '~/lib/maker';
+import { MAKER_URL, illustrationCredit, makerName } from '~/lib/maker';
 
 // The Seyahatnâme title page that illustrates the 1662 pull-quote. Public-domain
 // scan (printed ed.) via Wikimedia Commons — credited beneath the figure.
@@ -24,9 +24,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-
-// The site's own photography credit (matches the timeline / gallery byline).
-const ownCredit = makerCredit(lang);
 
 // The person and portfolio behind the guide. Kept as data so the name appears
 // once, in the colophon, rather than throughout the copy.
@@ -69,8 +66,8 @@ interface AboutCopy {
   colophonLeadBefore: string;
   colophonLeadAfter: string;
   colophonRest: string[];
-  closingPhotoAlt: string;
-  closingPhotoCaption: string;
+  closingArtAlt: string;
+  closingArtCaption: string;
 }
 
 // About copy lives here for now. When the site grows, this becomes a "pages"
@@ -120,9 +117,9 @@ const copy: Record<Locale, AboutCopy> = {
       'The site is a work in progress. Places, photography and stories will keep arriving.',
       'Visits are counted anonymously with Cloudflare Web Analytics, without cookies.',
     ],
-    closingPhotoAlt:
+    closingArtAlt:
       'A stone stairway climbing through dense foliage in the old town, lit by a shaft of light.',
-    closingPhotoCaption: 'Steps in the old town.',
+    closingArtCaption: 'Steps in the old town.',
   },
   sq: {
     eyebrow: 'Një udhërrëfyes joizyrtar',
@@ -168,9 +165,9 @@ const copy: Record<Locale, AboutCopy> = {
       'Faqja është në punë e sipër. Vende, fotografi dhe tregime do të vazhdojnë të vijnë.',
       'Vizitat numërohen në mënyrë anonime me Cloudflare Web Analytics, pa cookies.',
     ],
-    closingPhotoAlt:
+    closingArtAlt:
       'Një shkallë guri që ngjitet përmes gjelbërimit të dendur në qytetin e vjetër, e ndriçuar nga një rreze drite.',
-    closingPhotoCaption: 'Shkallë në qytetin e vjetër.',
+    closingArtCaption: 'Shkallë në qytetin e vjetër.',
   },
   de: {
     eyebrow: 'Ein inoffizieller Führer',
@@ -219,9 +216,9 @@ const copy: Record<Locale, AboutCopy> = {
       'Die Seite ist in Arbeit. Orte, Fotografien und Geschichten kommen nach und nach hinzu.',
       'Besuche werden mit Cloudflare Web Analytics anonym gezählt, ohne Cookies.',
     ],
-    closingPhotoAlt:
+    closingArtAlt:
       'Eine Steintreppe, die durch dichtes Laub in der Altstadt hinaufführt, von einem Lichtstrahl erhellt.',
-    closingPhotoCaption: 'Treppen in der Altstadt.',
+    closingArtCaption: 'Treppen in der Altstadt.',
   },
   tr: {
     eyebrow: 'Gayriresmî bir rehber',
@@ -270,9 +267,9 @@ const copy: Record<Locale, AboutCopy> = {
       'Site yapım aşamasında. Yerler, fotoğraflar ve hikâyeler gelmeye devam edecek.',
       'Ziyaretler, çerez kullanılmadan Cloudflare Web Analytics ile anonim olarak sayılır.',
     ],
-    closingPhotoAlt:
+    closingArtAlt:
       'Eski şehirde, bir ışık huzmesiyle aydınlanan, sık yapraklar arasından yükselen taş bir merdiven.',
-    closingPhotoCaption: 'Eski şehirde merdivenler.',
+    closingArtCaption: 'Eski şehirde merdivenler.',
   },
   sv: {
     eyebrow: 'En inofficiell guide',
@@ -321,9 +318,9 @@ const copy: Record<Locale, AboutCopy> = {
       'Sajten är ett pågående arbete. Platser, fotografier och berättelser fortsätter att tillkomma.',
       'Besök räknas anonymt med Cloudflare Web Analytics, utan cookies.',
     ],
-    closingPhotoAlt:
+    closingArtAlt:
       'En stentrappa som klättrar genom tät grönska i den gamla staden, upplyst av ett ljusstråk.',
-    closingPhotoCaption: 'Trappsteg i den gamla staden.',
+    closingArtCaption: 'Trappsteg i den gamla staden.',
   },
 };
 
@@ -390,10 +387,10 @@ const authorLinkText = authorUrl.replace(/^https?:\/\//, '');
 
     <div class="about__photo">
       <Figure
-        src={cityCenter}
-        alt={c.closingPhotoAlt}
-        caption={c.closingPhotoCaption}
-        credit={ownCredit}
+        src={steps}
+        alt={c.closingArtAlt}
+        caption={c.closingArtCaption}
+        credit={illustrationCredit(lang)}
         widths={[360, 540, 720]}
         sizes="(min-width: 60rem) 20rem, 100vw"
       />
@@ -514,10 +511,7 @@ const authorLinkText = authorUrl.replace(/^https?:\/\//, '');
     fill: var(--color-surface);
   }
 
-  /* Colophon — the signed note set beside a closing photograph: text left, the
-     author's own photo right on wide screens, so the page ends balanced rather
-     than with a lone left-aligned image and an empty right. Set apart from the
-     body by the star rule above. */
+  /* Pair the closing illustration with the signed note. */
   .colophon {
     display: grid;
     gap: var(--gap-layout);
@@ -538,7 +532,7 @@ const authorLinkText = authorUrl.replace(/^https?:\/\//, '');
   }
   @media (min-width: 60rem) {
     .about__photo {
-      /* Drop the photo to sit beside the body, aligned with the colophon prose
+      /* Drop the illustration to sit beside the body, aligned with the colophon prose
          rather than its heading. */
       margin-block-start: var(--space-2xl);
       max-inline-size: none;

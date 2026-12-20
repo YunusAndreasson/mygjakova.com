@@ -74,6 +74,10 @@ export const ui = {
     'category.tekke': 'Tekke',
     'category.square': 'Square',
     'category.nature': 'Nature',
+    'art.credit': 'AI illustration based on a photograph by',
+    'art.river':
+      'A footbridge spans the river below the Clock Tower and the tiled roofs of Gjakova.',
+    'home.visit.cta': 'Plan your visit',
     'search.label': 'Search places',
     'search.empty': 'No places found',
     'home.hero.lede':
@@ -162,6 +166,10 @@ export const ui = {
     'category.tekke': 'Teqe',
     'category.square': 'Shesh',
     'category.nature': 'Natyrë',
+    'art.credit': 'Ilustrim me IA, bazuar në një fotografi nga',
+    'art.river':
+      'Një urë këmbësorësh mbi lumë, me Kullën e Sahatit dhe çatitë me tjegulla të Gjakovës në sfond.',
+    'home.visit.cta': 'Planifiko vizitën',
     'search.label': 'Kërko vende',
     'search.empty': 'Nuk u gjet asnjë vend',
     'home.hero.lede':
@@ -251,6 +259,10 @@ export const ui = {
     'category.tekke': 'Tekke',
     'category.square': 'Platz',
     'category.nature': 'Natur',
+    'art.credit': 'KI-Illustration nach einem Foto von',
+    'art.river':
+      'Ein Fußgängersteg überspannt den Fluss unterhalb des Uhrturms und der Ziegeldächer von Gjakova.',
+    'home.visit.cta': 'Besuch planen',
     'search.label': 'Orte suchen',
     'search.empty': 'Keine Orte gefunden',
     'home.hero.lede':
@@ -341,6 +353,10 @@ export const ui = {
     'category.tekke': 'Tekke',
     'category.square': 'Meydan',
     'category.nature': 'Doğa',
+    'art.credit': 'Yapay zekâ ile üretilen illüstrasyonun kaynak fotoğrafı',
+    'art.river':
+      'Saat Kulesi ve Gjakova’nın kiremit çatılarının altında nehri geçen bir yaya köprüsü.',
+    'home.visit.cta': 'Ziyaretinizi planlayın',
     'search.label': 'Yer ara',
     'search.empty': 'Yer bulunamadı',
     'home.hero.lede':
@@ -430,6 +446,9 @@ export const ui = {
     'category.tekke': 'Tekke',
     'category.square': 'Torg',
     'category.nature': 'Natur',
+    'art.credit': 'AI-illustration efter ett fotografi av',
+    'art.river': 'En gångbro över floden nedanför klocktornet och Gjakovas tegeltak.',
+    'home.visit.cta': 'Planera ditt besök',
     'search.label': 'Sök platser',
     'search.empty': 'Inga platser hittades',
     'home.hero.lede':
