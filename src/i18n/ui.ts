@@ -229,7 +229,7 @@ export const ui = {
     'site.tagline': 'Ein Kulturführer durch die Altstadt',
     'site.description':
       'Gjakova im Westen des Kosovo — der Große Basar, die Hadum-Moschee, steinerne Kullas, der Uhrturm und fünf Jahrhunderte Geschichte der Altstadt.',
-    'home.metaTitle': 'Gjakova (Kosovo): Altstadt, Basar & Sehenswürdigkeiten',
+    'home.metaTitle': 'Gjakova im Kosovo – Altstadt, Basar und Sehenswürdigkeiten',
 
     'nav.home': 'Start',
     'nav.places': 'Orte',
@@ -306,7 +306,7 @@ export const ui = {
     'visit.title': 'Gjakova besuchen',
     'visit.description':
       'Gjakova liegt im Westen des Kosovo, ~1,5 Std. mit dem Bus ab Prishtina, 2 Std. 40 ab Flughafen Tirana. Anreise, Unterkunft in der Altstadt, Reisezeit.',
-    'visit.metaTitle': 'Wo liegt Gjakova? Anreise, Unterkunft & Wetter im Kosovo',
+    'visit.metaTitle': 'Gjakova besuchen – Anreise, Unterkunft und Reisezeit',
 
     'locator.title': 'Wo Gjakova im Kosovo liegt',
     'locator.alt':
