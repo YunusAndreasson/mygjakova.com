@@ -50,10 +50,11 @@ const has = Boolean(c.author || c.source || c.license);
 
 <style>
   .credit {
+    overflow-wrap: anywhere;
     font-family: var(--font-sans);
     font-size: 0.72rem;
     line-height: 1.4;
-    color: var(--color-sand-600);
+    color: var(--color-sand-700);
   }
   /* Thin middots between the parts, drawn with ::before so the markup stays clean
      and no separator hangs at either end. */
@@ -66,7 +67,7 @@ const has = Boolean(c.author || c.source || c.license);
     font-style: italic;
   }
   .credit__link {
-    color: var(--color-sand-600);
+    color: var(--color-sand-700);
     text-decoration: underline;
     text-decoration-thickness: from-font;
     text-underline-offset: 0.15em;
