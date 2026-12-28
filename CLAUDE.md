@@ -5,7 +5,7 @@ culture. Static Astro site deployed to Cloudflare Pages.
 
 ## Stack
 
-- **Astro 6** (`output: 'static'`), **pnpm**, **TypeScript** (strict).
+- **Astro** (`output: 'static'`), **pnpm**, **TypeScript** (strict).
 - **Tailwind CSS v4** via `@tailwindcss/vite` — CSS-first config in `src/styles/global.css`
   (the `@theme` block). The legacy `@astrojs/tailwind` integration is NOT used.
 - **Fonts**: Astro Fonts API (self-hosted, build-time). Fraunces (display), Newsreader
@@ -38,14 +38,11 @@ culture. Static Astro site deployed to Cloudflare Pages.
 ## i18n (RTL-ready)
 
 - Locales: `en` (default, no prefix) + `sq`, `de`, `tr`, `sv` (`/sq/...`, `/de/...`,
-  `/tr/...`, `/sv/...`). Every locale is fully mirrored — routes, UI dictionary, view
-  copy blocks and content. **Arabic (`ar`) is planned**;
+  `/tr/...`, `/sv/...`). Every locale is fully mirrored: `tests/locales.test.ts` checks the
+  routes, UI dictionary and content files; the view copy blocks are up to you. **Arabic (`ar`) is planned**;
   the stack is RTL-ready — add `ar` to `astro.config.mjs` `i18n.locales`, add an `ar`
   dictionary in `src/i18n/ui.ts`, and add an Arabic-subset font. `getDirection()`
   already returns `rtl` for it and `<html dir>` flips automatically.
-- **Always use CSS logical properties** (`margin-inline`, `padding-block`,
-  `inset-inline-start`, `text-align: start`, etc.) — never `left`/`right`. This is what
-  makes Arabic "just work". Existing components follow this; keep it up.
 - UI strings: `src/i18n/ui.ts` (`en` is the source of truth; missing keys fall back to
   `en`). Helpers in `src/i18n/utils.ts` (`useTranslations`, `localizedPath`,
   `getDirection`, `stripLocale`).
@@ -96,9 +93,7 @@ sources; cross-check dates; cite endonyms per locale.
 `pnpm deploy` builds and uploads `dist/` to the `gjakova` Pages project
 (`wrangler.jsonc` → `pages_build_output_dir`). Auth: `wrangler login` once, or set
 `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` (token: *Account · Cloudflare Pages ·
-Edit*). `--branch main` = production; any other branch = a preview URL. Update `site`
-in `astro.config.mjs` and the Sitemap URL in `public/robots.txt` when a custom domain
-is connected.
+Edit*). `--branch main` = production; any other branch = a preview URL.
 
 ## Open source
 
@@ -123,7 +118,7 @@ plates and the myGjakova mark, plus third-party material under its own licence.
 
 ## Deferred (not yet built)
 
-Search, a CMS, dark theme, and original (own) photography. Note: freely-licensed
+A CMS, dark theme, and original (own) photography. Note: freely-licensed
 historical/CC imagery is now in place (see "Sourced imagery" below) — the gap is
 commissioned photography, not images in general.
 
