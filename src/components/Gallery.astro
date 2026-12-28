@@ -29,9 +29,12 @@ interface Props {
 const { images, lang } = Astro.props;
 const t = useTranslations(lang);
 
-// Build-time, same-origin large variants for the lightbox.
-const fulls = await Promise.all(
-  images.map((img) => getImage({ src: img.src, width: 1600, format: 'webp' })),
+// Each photo with its build-time, same-origin large variant for the lightbox.
+const photos = await Promise.all(
+  images.map(async (img) => ({
+    ...img,
+    full: await getImage({ src: img.src, width: 1600, format: 'webp' }),
+  })),
 );
 
 // Plain-text credit for the lightbox caption (the linked version lives in the
@@ -48,13 +51,13 @@ const hasCredits = images.some((img) => img.caption || creditText(img.credit));
     <section class="gallery" aria-label={t('gallery.title')}>
       <h2 class="gallery__title">{t('gallery.title')}</h2>
       <ul class="gallery__grid" role="list">
-        {images.map((img, i) => (
+        {photos.map((img) => (
           <li class="gallery__item">
             <button
               type="button"
               class="gallery__thumb"
               data-gallery-open
-              data-full={fulls[i].src}
+              data-full={img.full.src}
               data-alt={img.alt}
               data-caption={img.caption ?? ''}
               data-credit={creditText(img.credit)}
@@ -144,6 +147,7 @@ const hasCredits = images.some((img) => img.caption || creditText(img.credit));
     const show = (i: number) => {
       index = (i + total) % total;
       const thumb = thumbs[index];
+      if (!thumb) return;
       imgEl.src = thumb.dataset.full || '';
       imgEl.alt = thumb.dataset.alt || '';
       if (countEl) countEl.textContent = `${index + 1} / ${total}`;
