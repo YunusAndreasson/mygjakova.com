@@ -17,8 +17,9 @@ map fails to load, the link card remains.
 | `glyphs/<font>/<range>.pbf` | Label glyphs: Noto Sans Regular/Medium/Italic, Latin + Latin-ext (covers ë/ç) | ~0.6 MB total |
 
 All are static — committed to the repo and shipped verbatim into `dist/map/`.
-PMTiles is read with HTTP **Range** requests, which Cloudflare Pages serves for
-static assets, so the whole archive is never downloaded.
+`PlaceMap.astro` fetches the whole archive once and serves its byte ranges from
+memory: Cloudflare Pages answers a `Range` request for it with a full `200`, which
+the `pmtiles://` protocol can't read tile by tile.
 
 ## Regenerating
 
