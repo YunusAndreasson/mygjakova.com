@@ -3,8 +3,9 @@ import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
+import pageRedirects from './scripts/page-redirects.mjs';
 
-// Final deployed origin. Update when a custom domain is connected in Cloudflare.
+// The deployed origin, the same domain as in scripts/ship-config.mjs.
 const site = 'https://mygjakova.com';
 
 // Locales. Arabic ('ar') is intentionally deferred but the whole stack is
@@ -126,8 +127,8 @@ export default defineConfig({
       serialize(item) {
         const bare = new URL(item.url).pathname.replace(/^\/(sq|de|tr|sv)(?=\/|$)/, '') || '/';
         // Match the page canonicals (directory-style, trailing slash) so every
-        // sitemap URL returns 200 directly instead of 308-redirecting on
-        // Cloudflare Pages. Applies to the entry and its hreflang alternates.
+        // sitemap URL returns 200 directly instead of a 308 redirect. Applies to
+        // the entry and its hreflang alternates.
         const slash = (/** @type {string} */ u) => (u.endsWith('/') ? u : `${u}/`);
         item.url = slash(item.url);
         if (item.links) item.links = item.links.map((l) => ({ ...l, url: slash(l.url) }));
@@ -140,6 +141,7 @@ export default defineConfig({
       },
     }),
     mdx(),
+    pageRedirects(),
   ],
 
   // No code blocks on a cultural guide — disabling Shiki keeps the build fully

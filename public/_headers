@@ -1,5 +1,5 @@
-# Cloudflare Pages headers (copied verbatim into dist/). Caching + security
-# headers that complement the Astro-emitted CSP. The CSP itself stays with Astro
+# Response headers, read by Cloudflare's asset server (copied verbatim into dist/).
+# Caching + security headers that complement the Astro-emitted CSP. The CSP itself stays with Astro
 # (delivered as a <meta> with per-build hashes) — but `frame-ancestors` is
 # ignored in <meta> form, so X-Frame-Options below restores clickjacking
 # protection as a real header.
@@ -8,18 +8,30 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Self-hosted map tiles + glyphs (PMTiles range requests): large and stable.
+# Self-hosted map tiles + glyphs: large and stable. The asset server knows no type
+# for the two formats and would send none.
 /map/*
   Cache-Control: public, max-age=2592000
+/map/*.pmtiles
+  Content-Type: application/octet-stream
+/map/*.pbf
+  Content-Type: application/octet-stream
 
 # Generated share images + icons: stable names, refreshed on rebuild.
 /og/*
   Cache-Control: public, max-age=604800
 
-# Security headers on every response.
+# Any site may read these files, as Cloudflare Pages allowed by itself, and the
+# security headers go on every response.
 /*
+  Access-Control-Allow-Origin: *
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Permissions-Policy: geolocation=(), camera=(), microphone=()
+
+# The copy on workers.dev is for checking a version before it goes live, so it
+# stays out of search. scripts/ship.mjs checks this both ways.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
