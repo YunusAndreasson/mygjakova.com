@@ -85,15 +85,14 @@ const timelineTeaser = timeline.slice(0, 6);
       button.onclick = async () => {
         index = (index + (direction ? 1 : -1) + scenes.length) % scenes.length;
         const target = index;
-        const image = scenes[target].querySelector('img')!;
+        const image = scenes[target]?.querySelector('img');
+        if (!image) return;
         image.loading = 'eager';
         await image.decode().catch(() => {});
         if (target !== index) return;
-        scenes.forEach((scene, i) => {
-          scene.ariaHidden = String(i !== index);
-          links[i].hidden = i !== index;
-          bars[i].classList.toggle('active', i === index);
-        });
+        scenes.forEach((scene, i) => { scene.ariaHidden = String(i !== index); });
+        links.forEach((link, i) => { link.hidden = i !== index; });
+        bars.forEach((bar, i) => { bar.classList.toggle('active', i === index); });
         controls.querySelector('b')!.textContent = String(index + 1).padStart(2, '0');
       };
     });

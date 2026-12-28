@@ -34,8 +34,9 @@ Before a pull request:
 
 Some behaviour is deliberate and changes to it need a strong case:
 
-- Nothing loads from another origin. Fonts, map tiles and glyphs are served
-  from the site itself, with no API key, and the CSP stays same-origin.
+- Nothing loads from another origin, except the cookieless Cloudflare Web
+  Analytics beacon. Fonts, map tiles and glyphs are served from the site itself,
+  with no API key, and the CSP allows only the site and the beacon's two origins.
 - No language falls back to another. A page without a translation is a 404.
 - No guessed credits. A borrowed image is a public-domain or Creative Commons
   work from Wikimedia Commons, recorded in `scripts/data/image-manifest.mjs`

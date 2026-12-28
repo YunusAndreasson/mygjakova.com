@@ -32,7 +32,8 @@
   Radoniq Lake and the Accursed Mountains. Each cites its sources, drawn from
   a [bibliography](docs/SOURCES.md) that also lists the traps, such as
   the TDV İslâm Ansiklopedisi entry for "Yakova", which is about Đakovo in
-  Croatia.
+  Croatia. A search in the header finds a place by name or address, with or
+  without its diacritics, and the index filters by category.
 - **Timeline.** Thirteen events, from the first mention of Gjakova in 1485 to
   the rebuilt Hadum library in 2016, twelve of them illustrated with archival
   material or photographs.
@@ -48,9 +49,11 @@
   against Commons, in a manifest that writes both the pages' front matter and
   the [ledger](docs/IMAGES.md).
 - **Self-hosted map.** MapLibre over a 2.6 MB Protomaps extract of Gjakova,
-  served from the site itself, so there's no API key or third-party request
-  and the Content Security Policy stays same-origin. Without JavaScript it's a
-  link to OpenStreetMap.
+  served from the site itself, so there's no API key and the map makes no
+  third-party request. Without JavaScript it's a link to OpenStreetMap.
+- **One third party.** Visits are counted with Cloudflare Web Analytics, without
+  cookies. Its two origins are the only ones the Content Security Policy allows
+  besides the site itself.
 
 <table>
   <tr>
@@ -110,7 +113,7 @@ sharp fails to install on a machine with libvips installed system-wide, set
 
 ## Under the hood
 
-- [Astro](https://astro.build) 6, static output, with its Fonts API and
+- [Astro](https://astro.build) 7, static output, with its Fonts API and
   built-in CSP
 - [Tailwind CSS](https://tailwindcss.com) 4
 - [MapLibre GL JS](https://maplibre.org) and
