@@ -22,13 +22,11 @@ export default defineConfig({
     assets: { htmlHandling: 'auto-trailing-slash' },
     env: { ASSETS: bindings.assets() },
 
-    // Beside the live site: mygjakova.com is still served by Cloudflare Pages.
-    // The switch replaces `workersDev: true` with these two lines, and publishing
-    // that moves the domain here, so it needs the owner's yes. From then on
-    // `domains` has to stay.
-    //   domains: ['mygjakova.com'],
-    //   workersDev: false,
-    workersDev: true,
+    // The site's one address, moved here from Cloudflare Pages on 2026-12-28. Keep this
+    // line: a deploy without it could detach the domain. www is a redirect rule on the
+    // zone. No second copy on workers.dev or preview URLs.
+    domains: ['mygjakova.com'],
+    workersDev: false,
     previewUrls: false,
   },
 });
