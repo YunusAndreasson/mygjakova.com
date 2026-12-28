@@ -9,13 +9,10 @@ sources:
     url: https://monumentetkulturore.com/gjakove/kulla-e-sahatit/
   - label: 'Old Bazaar, Gjakova — Wikipedia'
     url: https://en.wikipedia.org/wiki/Old_Bazaar,_Gjakova
-image: ../../../assets/photos/ownClock.jpg
-imageAlt: "Der steinerne Uhrturm über der Flussböschung in der Abenddämmerung."
+image: ../../../assets/illustrations/river-and-clock-tower.png
+imageAlt: "Ein Steg führt unterhalb des Uhrturms und der Ziegeldächer über den Fluss."
 imageCaption: "Der Uhrturm (Sahat Kulla), nach 1999 an seinem Standort von 1597 wiederaufgebaut."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 Kaum zwei Jahre nach der Moschee, im Jahr **1597**, erhebt sich ein steinerner **Uhrturm** — *Kulla e Sahatit* — neben dem Basar auf dem freien Gelände, das noch immer *Fusha e Sahatit*, das Feld der Uhr, heißt. Etwa dreißig Meter hoch, mit einem hölzernen Glockenstuhl und einem bleigedeckten Dach, wird er errichtet, um zu den fünf täglichen Gebeten zu rufen und die Zeit des Marktes zu halten.

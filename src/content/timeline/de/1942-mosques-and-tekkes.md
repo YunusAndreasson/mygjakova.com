@@ -11,13 +11,10 @@ sources:
     url: https://www.tyb.org.tr/camiler-ve-tekkeler-sehri-yakova-13135h.htm
   - label: 'Bektashism in Albania — Wikipedia'
     url: https://en.wikipedia.org/wiki/Bektashism_in_Albania
-image: ../../../assets/photos/ownMosque.jpg
+image: ../../../assets/illustrations/timeline/minaret.png
 imageAlt: "Ein hohes, schlankes Moscheeminarett, das sich gegen einen dramatischen Abendhimmel erhebt, dahinter Berge."
 imageCaption: "Ein Minarett über der Altstadt — Gjakovas zahlreiche Moscheen, 1942 gezählt."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 Trotz all ihrer Umbrüche trägt Gjakova ihren alten Charakter tief in das 20. Jahrhundert hinein: eine Stadt des Glaubens. Eine Zählung von **1942** verzeichnet rund **neununddreißig Moscheen** und **vierzehn *Tekken*** — Derwischklöster — die zu sechs verschiedenen mystischen Orden gehören, in einer Stadt von etwa fünfunddreißigtausend Menschen. Unter ihnen sind Häuser der Orden der **Saadi**, **Rifai** und **Bektaschi**; die **Große Tekke** (*Teqja e Madhe*), eine Saadi-Loge, ist die bekannteste von allen. Wenige Orte auf dem Balkan waren so dicht mit Gebetshäusern und Sufi-Logen durchwoben; jahrhundertelang hatte der Ruf zum Gebet den Rhythmus des Basars darunter vorgegeben.

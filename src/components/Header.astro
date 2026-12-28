@@ -125,6 +125,7 @@ const isActive = (path: string) =>
     justify-content: space-between;
     gap: var(--space-lg);
     block-size: var(--header-h);
+    padding-block-start: var(--header-inset);
   }
 
   .brand {
@@ -224,8 +225,8 @@ const isActive = (path: string) =>
     border: 1px solid var(--color-line);
     background: transparent;
     border-radius: var(--radius-sm);
-    inline-size: 2.6rem;
-    block-size: 2.6rem;
+    inline-size: 44px;
+    block-size: 44px;
     cursor: pointer;
     align-items: center;
     justify-content: center;
@@ -262,6 +263,11 @@ const isActive = (path: string) =>
   }
 
   .mobile-nav {
+    color: var(--color-ink);
+    max-block-size: calc(100dvh - var(--header-h) - 1px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-block-end: env(safe-area-inset-bottom);
     border-block-end: 1px solid var(--color-line);
     background: var(--color-paper);
   }
@@ -303,6 +309,9 @@ const isActive = (path: string) =>
     color: var(--color-ink);
     padding: .5rem;
     min-inline-size: 10rem;
+    max-block-size: calc(100dvh - var(--header-h) - env(safe-area-inset-bottom));
+    overflow: auto;
+    overscroll-behavior: contain;
     border-radius: .75rem;
     box-shadow: var(--shadow-lift);
   }
@@ -323,16 +332,20 @@ const isActive = (path: string) =>
   .overlay .nav__link::after { background: #ffda97; }
   .overlay .menu-toggle__bars, .overlay .menu-toggle__bars::before, .overlay .menu-toggle__bars::after { background: white; }
   .overlay .menu-toggle[aria-expanded=true] .menu-toggle__bars { background: transparent; }
-  .mobile-nav { color: var(--color-ink); max-block-size: calc(100dvh - var(--header-h)); overflow: auto; }
   .overlay .brand:focus-visible, .overlay summary:focus-visible, .overlay :global(.open-search:focus-visible), .overlay .nav__link:focus-visible, .overlay .menu-toggle:focus-visible { outline-color: #ffda97; }
   @media (min-width: 861px) { .mobile-nav { display: none; } }
   @media (max-width: 860px) {
     .nav--desktop { display: none; }
     .menu-toggle { display: inline-flex; cursor: pointer; }
     .site-header__inner, .site-header__actions { gap: .45rem; }
-    .brand { gap: .35rem; }
+    .site-header__actions { flex-shrink: 0; }
+    summary { min-inline-size: 44px; justify-content: center; }
+    .brand { gap: .35rem; min-block-size: 44px; }
     .brand__name { font-size: 1.25rem; }
     summary :global(svg:first-child) { display:none; }
+  }
+  @media (max-width: 350px) {
+    .site-header__inner, .site-header__actions { gap: .2rem; }
   }
 </style>
 

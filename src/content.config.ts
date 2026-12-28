@@ -89,7 +89,7 @@ const timeline = defineCollection({
       image: image().optional(),
       imageAlt: z.string().optional(),
       imageCaption: z.string().optional(),
-      imageCredit: credit.optional(),
+      imageCredit: z.union([credit, z.literal('illustration')]).optional(),
       sources: z.array(z.object({ label: z.string(), url: z.url().optional() })).default([]),
       draft: z.boolean().default(false),
     }),

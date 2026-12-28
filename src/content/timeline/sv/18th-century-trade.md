@@ -11,13 +11,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Culture_of_Gjakova
   - label: 'Komuna e Gjakovës — Historiku'
     url: https://kk.rks-gov.net/gjakove/qyteti-2/historiku-2/
-image: ../../../assets/photos/ownBazaar2.jpg
-imageAlt: "En basargränd med butiker i trä, en man som vilar utanför en av dem under en dramatisk himmel."
-imageCaption: "Stora basaren — hantverket och handeln som skapade Gjakovas rikedom."
-imageCredit:
-  author: "Jonas Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+image: ../../../assets/illustrations/timeline/bazaar-trade.png
+imageAlt: "En köpman leder en klövjehäst förbi stånd med kopparkärl och vävda mattor."
+imageCaption: "Så kan det ha sett ut i Stora basaren på 1700-talet."
+imageCredit: illustration
 ---
 
 Genom 1700-talet når *çarshia* sin höjdpunkt: nästan en kilometer av kullerstensgränder och omkring **femhundra butiker**, löst ordnade efter yrke. Gjakova ligger vid karavanvägen mellan Shkodër och Istanbul, och dess *esnaf* — hantverksskråna — gör stadens namn känt.

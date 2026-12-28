@@ -1,6 +1,7 @@
 ---
 import LanguageSwitcher from '~/components/LanguageSwitcher.astro';
 import Ornament from '~/components/Ornament.astro';
+import { MAKER_URL } from '~/lib/maker';
 import { useTranslations, localizedPath, type Locale } from '~/i18n/utils';
 
 interface Props {
@@ -18,11 +19,8 @@ const items = [
   { key: 'nav.about', path: '/about' },
 ] as const;
 
-// The maker's credit line: his projects page (the other apps he builds live
-// there), a contact address and his GitHub — one quiet line, no socials row.
 // The address and "GitHub" read the same in every locale, so need no strings.
 // contact@ forwards to the maker (Cloudflare Email Routing).
-const makerProjects = 'https://andreassonphoto.com/projects';
 const contactEmail = 'contact@mygjakova.com';
 const makerGitHub = 'https://github.com/YunusAndreasson';
 ---
@@ -57,7 +55,7 @@ const makerGitHub = 'https://github.com/YunusAndreasson';
   <div class="wrap site-footer__base">
     <p>© {year} {t('site.name')}. {t('footer.rights')}</p>
     <p class="site-footer__credit">
-      <a href={makerProjects} rel="me noopener noreferrer" target="_blank">{t('footer.credit')}</a>
+      <a href={MAKER_URL} rel="me noopener noreferrer" target="_blank">{t('footer.credit')}</a>
       <span aria-hidden="true">·</span>
       <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
       <span aria-hidden="true">·</span>
@@ -70,7 +68,7 @@ const makerGitHub = 'https://github.com/YunusAndreasson';
   .site-footer {
     position: relative;
     isolation: isolate;
-    margin-block-start: var(--space-4xl);
+    margin-block-start: var(--footer-gap, var(--space-4xl));
     background: var(--color-sand-900);
     color: var(--color-sand-200);
     font-family: var(--font-sans);

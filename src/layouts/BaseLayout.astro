@@ -52,6 +52,9 @@ const desc = description ?? t('site.description');
 // alternates stay correct on every route.
 const origin = Astro.site ?? new URL(Astro.url.origin);
 const barePath = stripLocale(Astro.url.pathname);
+// Match the homepage hero and the paper header on interior pages.
+const isHome = barePath === '/';
+const themeColor = isHome ? '#302013' : '#faf7f0';
 const canonical = new URL(localizedPath(lang, barePath), origin);
 const ogImage = new URL(image, origin);
 
@@ -109,23 +112,24 @@ const ld = { '@context': 'https://schema.org', '@graph': ldGraph };
 ---
 
 <!doctype html>
-<html lang={lang} dir={dir}>
+<html lang={lang} dir={dir} class:list={{ home: isHome }}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="describedby" type="text/plain" href="/llms.txt" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" transition:persist="viewport" />
     <!-- Google Search Console site verification (HTML-tag method). -->
     <meta name="google-site-verification" content="l0hahSJL9ZCwPWvoVK2trJow4CH7irwIuEFGrb5KkBc" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#f6f1e7" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content={themeColor} transition:persist={`theme-${themeColor}`} />
+    <meta name="color-scheme" content={isHome ? "dark" : "light"} transition:persist={isHome ? "dark" : "light"} />
     <!-- Installed / home-screen app feel (iOS + Android): launches fullscreen,
-         titled "myGjakova", with a light status bar matching the theme. -->
+         titled "myGjakova", with the homepage photo extending behind the status bar. -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-status-bar-style" content={isHome ? 'black-translucent' : 'default'} />
     <meta name="apple-mobile-web-app-title" content="myGjakova" />
 
     <title>{pageTitle}</title>

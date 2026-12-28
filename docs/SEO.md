@@ -36,7 +36,7 @@ can be worded separately, from what Search Console shows people actually type:
   `site.description` / `visit.description`); the Visit titles answer "where is Gjakova?"
   (*gjakova nerede*, *wo liegt gjakova*).
 - Only promise what the page covers. Re-check with the `google-search-console` skill
-  (`--site https://mygjakova.com/`, a URL-prefix property) a few weeks after a change.
+  (`--site sc-domain:mygjakova.com`) a few weeks after a change.
 
 ## Structured data (JSON-LD `@graph`)
 

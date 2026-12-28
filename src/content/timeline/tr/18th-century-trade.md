@@ -11,13 +11,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Culture_of_Gjakova
   - label: 'Komuna e Gjakovës — Historiku'
     url: https://kk.rks-gov.net/gjakove/qyteti-2/historiku-2/
-image: ../../../assets/photos/ownBazaar2.jpg
-imageAlt: "Ahşap cepheli dükkânların dizildiği bir çarşı sokağı; çarpıcı bir gökyüzünün altında, dükkânlardan birinin önünde dinlenen bir adam."
-imageCaption: "Büyük Çarşı — Gjakova’nın zenginliğini yaratan zanaatlar ve ticaret."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+image: ../../../assets/illustrations/timeline/bazaar-trade.png
+imageAlt: "Bir tüccar, bakır kaplar ve halılar satan dükkânların önünden yük atını geçiriyor."
+imageCaption: "18. yüzyılda Büyük Çarşı’dan hayalî bir sahne."
+imageCredit: illustration
 ---
 
 18. yüzyıl boyunca *çarshia* en parlak dönemine ulaşır: neredeyse bir kilometrelik arnavut kaldırımı sokaklar ve zanaata göre gevşek biçimde ayrılmış yaklaşık **beş yüz dükkân**. Gjakova, İşkodra ile İstanbul arasındaki kervan yolu üzerinde oturur ve *esnaf* — esnaf loncaları — ona namını kazandırır.

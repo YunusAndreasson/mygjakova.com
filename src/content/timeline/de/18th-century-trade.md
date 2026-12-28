@@ -11,13 +11,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Culture_of_Gjakova
   - label: 'Komuna e Gjakovës — Historiku'
     url: https://kk.rks-gov.net/gjakove/qyteti-2/historiku-2/
-image: ../../../assets/photos/ownBazaar2.jpg
-imageAlt: "Eine Basargasse mit holzverkleideten Läden, ein Mann ruht draußen vor einem unter dramatischem Himmel."
-imageCaption: "Der Große Basar — das Handwerk und der Handel, die Gjakovas Wohlstand schufen."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+image: ../../../assets/illustrations/timeline/bazaar-trade.png
+imageAlt: "Ein Händler führt ein Packpferd an Ständen mit Kupferwaren und Teppichen vorbei."
+imageCaption: "So könnte es im 18. Jahrhundert auf dem Großen Basar ausgesehen haben."
+imageCredit: illustration
 ---
 
 Im Laufe des 18. Jahrhunderts erreicht die *çarshia* ihren Höhepunkt: fast ein Kilometer gepflasterter Gassen und etwa **fünfhundert Läden**, lose nach Gewerken geordnet. Gjakova liegt an der Karawanenstraße zwischen Shkodër und Istanbul, und seine *esnaf* — die Zünfte — machen seinen Namen.

@@ -9,13 +9,10 @@ sources:
     url: https://monumentetkulturore.com/gjakove/kulla-e-sahatit/
   - label: 'Old Bazaar, Gjakova — Wikipedia'
     url: https://en.wikipedia.org/wiki/Old_Bazaar,_Gjakova
-image: ../../../assets/photos/ownClock.jpg
-imageAlt: "Klocktornet i sten ovanför flodkajen i skymningen."
+image: ../../../assets/illustrations/river-and-clock-tower.png
+imageAlt: "En gångbro över floden nedanför klocktornet och tegeltaken."
 imageCaption: "Klocktornet (Sahat Kulla), återuppbyggt efter 1999 på sin plats från 1597."
-imageCredit:
-  author: "Jonas Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 Knappt två år efter moskén, **1597**, reser sig ett **klocktorn** i sten — *Kulla e Sahatit* — intill basaren på den öppna platsen som ännu kallas *Fusha e Sahatit*, Klockans fält. Omkring trettio meter högt, med en klockstapel av trä och ett blytäckt tak, reses det för att kalla till de fem dagliga bönerna och för att hålla marknadens tid.

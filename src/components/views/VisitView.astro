@@ -1021,7 +1021,8 @@ const c = copy[lang] ?? enCopy;
 
 // The Hadum anchors the mosque map (terracotta centre marker); the rest render
 // as brass markers with a name popup on tap.
-const primaryMosque = mosques.find((m) => m.primary) ?? mosques[0];
+const primaryMosque = mosques.find((m) => m.primary);
+if (!primaryMosque) throw new Error('visitData: one mosque must be marked primary');
 const mosqueMarkers = mosques
   .filter((m) => m !== primaryMosque)
   .map((m) => ({ lat: m.lat, lng: m.lng, label: m.name }));

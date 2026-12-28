@@ -8,7 +8,8 @@ which is Copyright (c) 2026 Yūnus Andréasson, all rights reserved:
   src/components/views/
 - the photographs by Yūnus Andréasson (@andreasson.photo), credited on the site:
   src/assets/photos/own*.jpg
-- the illustrated hero plates: src/assets/places/
+- the illustrations: the hero plates in src/assets/places/ and the scenes in
+  src/assets/illustrations/
 - the name myGjakova and the clock-tower mark, public/favicon.svg, with
   everything drawn from it: the icons and logo.png in public/, and the share
   cards public/og-default.jpg and public/og/
