@@ -89,7 +89,7 @@ const markersJson = JSON.stringify(markers);
       if (!protocolRegistered) {
         const protocol = new pmtilesMod.Protocol();
         // The self-hosted archive is small (~2.5 MB), and some static hosts —
-        // Cloudflare Pages among them — don't serve HTTP Range requests for it:
+        // Cloudflare's among them — don't serve HTTP Range requests for it:
         // a `Range:` comes back as a full `200`, which the pmtiles:// protocol
         // can't read tile-by-tile, so the basemap silently fails in production
         // (it works in dev because Vite honours ranges). Fetch the whole archive

@@ -72,10 +72,11 @@ Both run automatically in `pnpm build` (before `astro build`).
 
 ## Headers (`public/_headers`)
 
-Copied verbatim into `dist/` by Cloudflare Pages. Immutable caching for `/_astro/*`,
-long cache for `/map/*` and `/og/*`, and site-wide security headers. Note: the CSP is
-emitted by Astro as a `<meta>`, where `frame-ancestors` is ignored — so `X-Frame-Options:
-SAMEORIGIN` in `_headers` is the real clickjacking guard.
+Copied verbatim into `dist/` and read by Cloudflare's asset server. Immutable caching for
+`/_astro/*`, long cache for `/map/*` and `/og/*`, and site-wide security headers. The copy
+on workers.dev gets `X-Robots-Tag: noindex`. Note: the CSP is emitted by Astro as a
+`<meta>`, where `frame-ancestors` is ignored — so `X-Frame-Options: SAMEORIGIN` in
+`_headers` is the real clickjacking guard.
 
 ## Re-checking it
 

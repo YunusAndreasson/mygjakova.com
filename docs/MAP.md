@@ -18,7 +18,7 @@ map fails to load, the link card remains.
 
 All are static — committed to the repo and shipped verbatim into `dist/map/`.
 `PlaceMap.astro` fetches the whole archive once and serves its byte ranges from
-memory: Cloudflare Pages answers a `Range` request for it with a full `200`, which
+memory: Cloudflare's static files answer a `Range` request with a full `200`, which
 the `pmtiles://` protocol can't read tile by tile.
 
 ## Regenerating

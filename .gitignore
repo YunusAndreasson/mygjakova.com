@@ -5,8 +5,9 @@ dist/
 # dependencies
 node_modules/
 
-# cloudflare / wrangler
+# cloudflare
 .wrangler/
+.cloudflare/
 
 # environment & secrets
 .env

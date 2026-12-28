@@ -30,3 +30,6 @@ jobs:
       # Biome, astro check, Vitest, then the build (icons, share cards and the
       # static site, with every image optimised).
       - run: pnpm verify
+      # The publish without the upload, so an update of cf or wrangler that breaks
+      # it shows here. Sends nothing and needs no login.
+      - run: pnpm ship:dry

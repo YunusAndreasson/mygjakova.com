@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  A static Astro site in five languages on Cloudflare Pages,<br>
+  A static Astro site in five languages on Cloudflare Workers,<br>
   with its own map tiles and a credit for every borrowed image.
 </p>
 
@@ -95,6 +95,7 @@ You need Node 26 and pnpm 11, the versions CI uses.
 pnpm install --frozen-lockfile
 pnpm dev        # http://localhost:4321
 pnpm verify     # Biome, astro check, Vitest and the full build
+pnpm ship:dry   # then: the build served and checked as Cloudflare will
 ```
 
 The build optimises about 200 images with sharp, so it takes a few minutes. If
@@ -122,7 +123,9 @@ sharp fails to install on a machine with libvips installed system-wide, set
   [OpenStreetMap](https://www.openstreetmap.org/copyright) data
 - [sharp](https://sharp.pixelplumbing.com) for images and share cards
 - [Biome](https://biomejs.dev) and [Vitest](https://vitest.dev)
-- [Cloudflare Pages](https://pages.cloudflare.com) for hosting
+- [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/)
+  for hosting, as static files. `pnpm ship` publishes from the owner's machine,
+  checks the served site against the build and rolls back if they differ
 
 ## License
 

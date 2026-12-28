@@ -1,7 +1,7 @@
 # Gjakova — cultural guide
 
 An elegant, content-driven tourist guide to **Gjakova, Kosovo**, focused on its old
-culture. Static Astro site deployed to Cloudflare Pages.
+culture. Static Astro site served by a Cloudflare Worker (static files, no Worker code).
 
 ## Stack
 
@@ -30,8 +30,9 @@ culture. Static Astro site deployed to Cloudflare Pages.
 | `pnpm test` | Vitest unit tests (`tests/**`). |
 | `pnpm build` | Static build into `dist/`. |
 | `pnpm verify` | Full check in one command: lint + check + test + build + a check of the build (`scripts/check-dist.mjs`). Run before finishing. |
-| `pnpm cf:preview` | Build + serve through `wrangler pages dev dist` (local CF runtime). |
-| `pnpm deploy` | `astro check && astro build && wrangler pages deploy --branch main`. |
+| `pnpm ship:dry` | After `verify`: publishing without the upload. Cloudflare's own asset server serves `dist/` on this machine and the publish checks run against it. No login needed; CI runs it too. |
+| `pnpm ship` | `verify`, then publish (see Deploy). Ask first. |
+| `pnpm ship:check` | Asks mygjakova.com whether it serves the build in `dist/`, from the Worker. Changes nothing. |
 | `pnpm og` | Regenerate OG share cards (default + per-place) — brand clock-tower + `myGjakova` lockup. |
 | `pnpm icons` | Regenerate the favicon PNG / PWA icon set + Organization `logo.png` from `favicon.svg`. |
 
@@ -88,12 +89,29 @@ sources; cross-check dates; cite endonyms per locale.
 - Add a new page once per locale; add new place/timeline content by dropping markdown
   into the locale folders (no code change).
 
-## Deploy (Cloudflare Pages, direct upload)
+## Deploy (Cloudflare Workers)
 
-`pnpm deploy` builds and uploads `dist/` to the `gjakova` Pages project
-(`wrangler.jsonc` → `pages_build_output_dir`). Auth: `wrangler login` once, or set
-`CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` (token: *Account · Cloudflare Pages ·
-Edit*). `--branch main` = production; any other branch = a preview URL.
+`pnpm ship` is the only way to publish: never run `cf deploy` or `wrangler deploy`
+yourself. It runs `pnpm verify`, then `scripts/ship.mjs`:
+
+1. **Guard** (`scripts/ship-config.mjs`, held to its refusals by `tests/ship.test.ts`):
+   `cloudflare.config.ts` names the Worker `gjakova-site`, sets nothing the guard doesn't
+   know, and has one of two shapes. *Beside* is on workers.dev with no domain, for checking
+   the Worker while something else serves the site. *Live* is on mygjakova.com alone.
+   Publishing the live shape moves the domain to the Worker, even from a DNS record that
+   points elsewhere.
+2. **Rehearsal** with `cf deploy --dry-run`, which can't reach Cloudflare, then the upload.
+3. **Check** of the served site: every page, script and stylesheet is this build's, plus the
+   404, the redirects, the map, caching and security headers. Every answer on workers.dev
+   says `noindex`, and none on the domain does.
+4. **Roll back** to the version before if the check fails.
+
+- Auth: `cf auth login` once. `wrangler` stays installed because `cf` has no asset server of
+  its own to check against: in an Astro project `cf dev` starts Astro's.
+- Headers live in `public/_headers`. `dist/_redirects` is written by
+  `scripts/page-redirects.mjs`: `/about` → `/about/` as a permanent redirect, one line per
+  page, because Workers would answer with a temporary one.
+- www.mygjakova.com is redirected by a rule on the zone, not by this repo.
 
 ## Open source
 
@@ -104,7 +122,7 @@ plates and the myGjakova mark, plus third-party material under its own licence.
 - A new Commons image goes into `docs/IMAGES.md` with its licence, author and file
   page, and is credited where it appears (`ImageCredit.astro`). An image without a
   licence that allows redistribution doesn't go in.
-- No Cloudflare token in the repo: `pnpm deploy` uploads from this machine, and CI
+- No Cloudflare token in the repo: `pnpm ship` uploads from this machine, and CI
   holds no credentials.
 - Dependabot opens grouped pull requests weekly. `.github/dependabot.yml` holds
   TypeScript back until `astro check` supports its native compiler. A merge deploys

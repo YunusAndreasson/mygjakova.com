@@ -20,8 +20,9 @@
     "icons": "node scripts/gen-icons.mjs",
     "map:style": "node scripts/gen-map-style.mjs",
     "map:locator": "node scripts/gen-locator.mjs",
-    "deploy": "astro check && pnpm build && wrangler pages deploy --branch main",
-    "cf:preview": "pnpm build && wrangler pages dev dist"
+    "ship": "pnpm verify && node scripts/ship.mjs",
+    "ship:dry": "node scripts/ship.mjs --dry-run",
+    "ship:check": "node scripts/ship.mjs --check"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",
@@ -36,10 +37,11 @@
     "@biomejs/biome": "2.6.12",
     "@protomaps/basemaps": "^5.7.2",
     "@tailwindcss/vite": "4.3.5",
+    "cf": "1.4.0",
     "sharp": "^0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "^6.0.3",
     "vitest": "5.1.2",
-    "wrangler": "^4.177.0"
+    "wrangler": "4.177.0"
   }
 }
