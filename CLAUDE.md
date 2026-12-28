@@ -29,7 +29,7 @@ culture. Static Astro site deployed to Cloudflare Pages.
 | `pnpm lint:fix` | Biome — apply safe lint fixes and format. |
 | `pnpm test` | Vitest unit tests (`tests/**`). |
 | `pnpm build` | Static build into `dist/`. |
-| `pnpm verify` | Full check in one command: lint + check + test + build. Run before finishing. |
+| `pnpm verify` | Full check in one command: lint + check + test + build + a check of the build (`scripts/check-dist.mjs`). Run before finishing. |
 | `pnpm cf:preview` | Build + serve through `wrangler pages dev dist` (local CF runtime). |
 | `pnpm deploy` | `astro check && astro build && wrangler pages deploy --branch main`. |
 | `pnpm og` | Regenerate OG share cards (default + per-place) — brand clock-tower + `myGjakova` lockup. |

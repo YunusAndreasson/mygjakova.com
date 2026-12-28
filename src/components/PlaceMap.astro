@@ -59,6 +59,9 @@ const markersJson = JSON.stringify(markers);
 </figure>
 
 <script>
+  // MapLibre 6 looks for its worker beside its own file, where no bundler puts it.
+  import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+
   type MarkerData = { lat: number; lng: number; label: string; href?: string };
 
   const prefersReduced =
@@ -81,6 +84,7 @@ const markersJson = JSON.stringify(markers);
         import('maplibre-gl'),
         import('pmtiles'),
       ]);
+      maplibregl.setWorkerUrl(workerUrl);
 
       if (!protocolRegistered) {
         const protocol = new pmtilesMod.Protocol();
@@ -126,7 +130,16 @@ const markersJson = JSON.stringify(markers);
 
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
+      // MapLibre reports a failed worker, style or tile as an event, not a throw:
+      // bring the static link back unless the map gets there after all.
+      const untilLoaded = map.on('error', ({ error }) => {
+        console.warn('[placemap] map error before load', error);
+        if (fallback) fallback.hidden = false;
+      });
+
       map.on('load', () => {
+        untilLoaded.unsubscribe();
+        if (fallback) fallback.hidden = true;
         new maplibregl.Marker({ color: '#b4552d' }).setLngLat([lng, lat]).addTo(map);
 
         let related: MarkerData[] = [];
