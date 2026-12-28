@@ -1,9 +1,9 @@
 # Security policy
 
-mygjakova.com is a static site. It has no accounts, forms, database or server
-code, so a hole in it would reach its visitors' browsers: a script that
-shouldn't run, or a page that can be framed or altered. Please report one
-privately.
+mygjakova.com is a static site. It has no accounts, forms or database, and its
+only server code sends the 404 page (`src/worker.ts`), so a hole in it would
+reach its visitors' browsers: a script that shouldn't run, or a page that can be
+framed or altered. Please report one privately.
 
 ## Reporting a vulnerability
 

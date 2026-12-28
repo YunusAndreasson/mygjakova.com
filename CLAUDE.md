@@ -1,7 +1,8 @@
 # Gjakova — cultural guide
 
 An elegant, content-driven tourist guide to **Gjakova, Kosovo**, focused on its old
-culture. Static Astro site served by a Cloudflare Worker (static files, no Worker code).
+culture. Static Astro site on Cloudflare Workers. The only server code,
+`src/worker.ts`, sends the 404 page.
 
 ## Stack
 
@@ -30,7 +31,7 @@ culture. Static Astro site served by a Cloudflare Worker (static files, no Worke
 | `pnpm test` | Vitest unit tests (`tests/**`). |
 | `pnpm build` | Static build into `dist/`. |
 | `pnpm verify` | Full check in one command: lint + check + test + build + a check of the build (`scripts/check-dist.mjs`). Run before finishing. |
-| `pnpm ship:dry` | After `verify`: publishing without the upload. Cloudflare's own asset server serves `dist/` on this machine and the publish checks run against it. No login needed; CI runs it too. |
+| `pnpm ship:dry` | After `verify`: publishing without the upload. Cloudflare's own runtime serves the site on this machine and the publish checks run against it. No login needed; CI runs it too. |
 | `pnpm ship` | `verify`, then publish (see Deploy). Ask first. |
 | `pnpm ship:check` | Asks mygjakova.com whether it serves the build in `dist/`, from the Worker. Changes nothing. |
 | `pnpm og` | Regenerate OG share cards (default + per-place) — brand clock-tower + `myGjakova` lockup. |
@@ -102,12 +103,16 @@ yourself. It runs `pnpm verify`, then `scripts/ship.mjs`:
    points elsewhere.
 2. **Rehearsal** with `cf deploy --dry-run`, which can't reach Cloudflare, then the upload.
 3. **Check** of the served site: every page, script and stylesheet is this build's, plus the
-   404, the redirects, the map, caching and security headers. Every answer on workers.dev
+   404s, the redirects, the map, caching and security headers. Every answer on workers.dev
    says `noindex`, and none on the domain does.
 4. **Roll back** to the version before if the check fails.
 
-- Auth: `cf auth login` once. `wrangler` stays installed because `cf` has no asset server of
-  its own to check against: in an Astro project `cf dev` starts Astro's.
+- Auth: `cf auth login` once. `wrangler` stays installed because `cf` bundles the Worker
+  with it (`wrangler.config.ts`), and because `cf dev` starts Astro's server in an Astro
+  project.
+- Cloudflare answers every address that is a file by itself. `src/worker.ts` runs for the
+  rest and sends the 404 page with `no-store`: left to Cloudflare, a missing `/_astro/` file
+  would be kept by browsers for a year, as the files there are.
 - Headers live in `public/_headers`. `dist/_redirects` is written by
   `scripts/page-redirects.mjs`: `/about` → `/about/` as a permanent redirect, one line per
   page, because Workers would answer with a temporary one.

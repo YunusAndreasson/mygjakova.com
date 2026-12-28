@@ -4,8 +4,8 @@
 // if it doesn't. `pnpm ship` builds first. CLAUDE.md, Deploy, has the steps.
 //
 // --dry-run  everything except the upload: cf checks the config and the files,
-//            then Cloudflare's own asset server serves dist/ on this machine and
-//            the same checks run against it. Needs no login.
+//            then Cloudflare's own runtime serves the Worker and dist/ on this
+//            machine and the same checks run against it. Needs no login.
 // --check    no upload either: asks the live domain whether it serves dist/.
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -14,12 +14,11 @@ import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { CONFIG, DOMAIN, shapeOf, WORKER } from './ship-config.mjs';
+import { checkBuildConfig, CONFIG, DOMAIN, shapeOf, WORKER } from './ship-config.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
-const CF = path.join(ROOT, 'node_modules/.bin/cf');
-const WRANGLER = path.join(ROOT, 'node_modules/.bin/wrangler');
+const bin = (name) => path.join(ROOT, 'node_modules/.bin', name);
 const LIVE = `https://${DOMAIN}`;
 // How cf lists each shape's address among a deploy's targets.
 const TARGETS = {
@@ -43,24 +42,28 @@ const read = (route) => fs.readFileSync(path.join(DIST, route));
  * can answer. The guard has already limited it to this site's own domain.
  */
 const cf = (argv, env = {}) =>
-  spawnSync(CF, argv, {
+  spawnSync(bin('cf'), argv, {
     cwd: ROOT,
     encoding: 'utf8',
     env: { ...process.env, ...env },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
 
-/** cloudflare.config.ts as cf loads it, checked before anything uses it. */
+/** Both config files as cf loads them, checked before anything uses them. */
 async function guard() {
-  let config;
-  try {
-    config = (await import(pathToFileURL(path.join(ROOT, CONFIG)).href)).default;
-  } catch (error) {
-    fail(`${CONFIG} doesn't load: ${String(error?.message ?? error).split('\n')[0]}`);
-  }
+  const load = async (name) => {
+    try {
+      return (await import(pathToFileURL(path.join(ROOT, name)).href)).default;
+    } catch (error) {
+      return fail(`${name} doesn't load: ${String(error?.message ?? error).split('\n')[0]}`);
+    }
+  };
+  const config = await load(CONFIG);
+  const build = await load('wrangler.config.ts');
   let shape;
   try {
     shape = shapeOf(config);
+    checkBuildConfig(build);
   } catch (error) {
     fail(error.message);
   }
@@ -70,7 +73,7 @@ async function guard() {
     }
   }
   const where = shape === 'live' ? `on ${DOMAIN} alone` : `on workers.dev, beside ${DOMAIN}`;
-  log('guard', `${CONFIG} names ${WORKER}, static files only, ${where}; dist/ is built`);
+  log('guard', `${CONFIG} names ${WORKER}, files first, ${where}; dist/ is built`);
   return shape;
 }
 
@@ -126,9 +129,14 @@ async function check(origin, { indexable }) {
     `/about?a=1 answers ${bare.status} to "${bare.header('location')}", not 308 to /about/?a=1`,
   );
 
-  const missing = await get('/no-such-page');
-  expect(missing.status === 404, `/no-such-page answers ${missing.status}, not 404`);
-  expect(sha(missing.body) === sha(read('404.html')), "/no-such-page isn't this build's 404.html");
+  // The second is where a 404 could be kept for a year, like the files beside it.
+  for (const name of ['/no-such-page', '/_astro/no-such-file.css']) {
+    const { status, body, header } = await get(name);
+    const kept = header('cache-control');
+    expect(status === 404, `${name} answers ${status}, not 404`);
+    expect(sha(body) === sha(read('404.html')), `${name} isn't this build's 404.html`);
+    expect(kept === 'no-store', `The 404 at ${name} is cached as "${kept}", not no-store`);
+  }
   for (const name of ['/_headers', '/_redirects']) {
     const res = await get(name);
     expect(res.status === 404, `${name} is served (${res.status})`);
@@ -177,7 +185,18 @@ const list = (problems) => {
 };
 
 /**
- * `cf deploy ./dist`, and cf's own record of what it did, or null if it failed.
+ * Bundles the Worker and puts it with dist/ in .cloudflare/output, where cf
+ * deploys it from. `cf deploy` alone would build with Astro, which makes no
+ * Worker without Astro's Cloudflare adapter. cf-wrangler is what cf itself runs
+ * in a project without a framework.
+ */
+function bundle() {
+  const { status } = spawnSync(bin('cf-wrangler'), ['build'], { cwd: ROOT, stdio: 'inherit' });
+  if (status !== 0) fail('cf-wrangler build failed.');
+}
+
+/**
+ * `cf deploy`, and cf's own record of what it did, or null if it failed.
  * cf shares wrangler's deploy code and writes that record to the file this
  * variable names, but its docs don't list the variable: rehearse() proves that
  * it still works before every upload.
@@ -186,7 +205,7 @@ function deploy(argv, env = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gjakova-ship-'));
   const output = path.join(dir, 'out.ndjson');
   try {
-    const result = cf(['deploy', './dist', ...argv], {
+    const result = cf(['deploy', '--prebuilt', ...argv], {
       ...env,
       WRANGLER_OUTPUT_FILE_PATH: output,
     });
@@ -201,8 +220,9 @@ function deploy(argv, env = {}) {
   }
 }
 
-/** The deploy as a dry run, with a made-up token and an API address nobody answers on, so it can't upload even if the flag were ignored. */
+/** Bundles, then the deploy as a dry run, with a made-up token and an API address nobody answers on, so it can't upload even if the flag were ignored. */
 function rehearse() {
+  bundle();
   const plan = deploy(['--dry-run'], {
     CLOUDFLARE_API_BASE_URL: 'http://127.0.0.1:9',
     CLOUDFLARE_API_TOKEN: 'rehearsal',
@@ -226,13 +246,13 @@ const freePort = () =>
     });
   });
 
-/** Cloudflare's asset server on this machine, asked as `host`. `cf dev` would start Astro's instead. */
+/** Cloudflare's runtime on this machine, asked as `host`. `cf dev` would start Astro's server instead. */
 async function serve(host, ask) {
   const port = await freePort();
   const server = spawn(
-    WRANGLER,
+    bin('wrangler'),
     [
-      ...['dev', '--experimental-new-config', '--assets', './dist', '--local-upstream', host],
+      ...['dev', '--experimental-new-config', '--local-upstream', host],
       ...['--ip', '127.0.0.1', '--port', String(port), '--inspector-port', '0'],
       ...['--show-interactive-dev-session=false', '--log-level', 'warn'],
     ],
@@ -247,13 +267,13 @@ async function serve(host, ask) {
     const deadline = Date.now() + 60_000;
     for (;;) {
       if (server.exitCode !== null) {
-        fail(`The local asset server exited with ${server.exitCode}.`);
+        fail(`The local server exited with ${server.exitCode}.`);
       }
       try {
         await fetch(`http://127.0.0.1:${port}/robots.txt`);
         break;
       } catch {
-        if (Date.now() > deadline) fail("The local asset server didn't answer within a minute.");
+        if (Date.now() > deadline) fail("The local server didn't answer within a minute.");
         await sleep(500);
       }
     }

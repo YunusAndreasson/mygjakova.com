@@ -1,17 +1,12 @@
-import { triggers } from 'cf/config';
+import { bindings, triggers } from 'cf/config';
 import { describe, expect, it } from 'vitest';
 import shipped from '../cloudflare.config';
-import { shapeOf } from '../scripts/ship-config.mjs';
+import { checkBuildConfig, shapeOf } from '../scripts/ship-config.mjs';
+import build from '../wrangler.config';
 
 // The guard is all that stands between a changed config and the wrong Worker, or
 // the live domain moving early, so every way past it that we know of is here.
-const beside = {
-  name: 'gjakova-site',
-  compatibilityDate: '2026-10-23',
-  assets: { notFoundHandling: '404-page' },
-  workersDev: true,
-  previewUrls: false,
-};
+const beside = { ...shipped.worker, domains: undefined, workersDev: true };
 const live = { ...beside, domains: ['mygjakova.com'], workersDev: false };
 
 describe('what may be published', () => {
@@ -52,7 +47,22 @@ describe('what may be published', () => {
       { worker: { ...beside, triggers: [triggers.fetch({ pattern: 'mygjakova.com/*' })] } },
       /also sets triggers/,
     ],
-    ['code', { worker: { ...beside, entrypoint: './src/worker.ts' } }, /also sets entrypoint/],
+    ['other code', { worker: { ...beside, entrypoint: './src/other.ts' } }, /must have entrypoint/],
+    [
+      'code in front of the files',
+      { worker: { ...beside, assets: { ...beside.assets, runWorkerFirst: true } } },
+      /must have assets/,
+    ],
+    [
+      '404s that may be kept',
+      { worker: { ...beside, assets: { ...beside.assets, notFoundHandling: '404-page' } } },
+      /must have assets/,
+    ],
+    [
+      'code that reaches more than the files',
+      { worker: { ...beside, env: { ...beside.env, KV: bindings.kv() } } },
+      /must have env/,
+    ],
     [
       'another setting beside the Worker',
       { worker: beside, accountId: 'x' },
@@ -60,5 +70,11 @@ describe('what may be published', () => {
     ],
   ])('is never %s', (_, config, why) => {
     expect(() => shapeOf(config)).toThrow(why);
+  });
+
+  it('is dist/ with the Worker, and no other folder', () => {
+    checkBuildConfig(build);
+    expect(() => checkBuildConfig({ ...build, assetsDirectory: './public' })).toThrow(/dist/);
+    expect(() => checkBuildConfig(() => build)).toThrow(/dist/);
   });
 });
