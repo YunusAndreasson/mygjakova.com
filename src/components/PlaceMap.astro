@@ -77,12 +77,10 @@ const markersJson = JSON.stringify(markers);
     if (!canvas) return;
 
     try {
-      const [maplibreMod, pmtilesMod] = await Promise.all([
+      const [maplibregl, pmtilesMod] = await Promise.all([
         import('maplibre-gl'),
         import('pmtiles'),
       ]);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const maplibregl: any = (maplibreMod as any).default ?? maplibreMod;
 
       if (!protocolRegistered) {
         const protocol = new pmtilesMod.Protocol();
