@@ -11,13 +11,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Old_Bazaar,_Gjakova
   - label: 'Kulla e orës në Gjakovë — Wikipedia (sq)'
     url: https://sq.wikipedia.org/wiki/Kulla_e_or%C3%ABs_n%C3%AB_Gjakov%C3%AB
-image: ../../../assets/photos/ownBazaar.jpg
+image: ../../../assets/illustrations/timeline/rebuilt-bazaar.png
 imageAlt: "Gjakova’nın eski çarşısında, alacakaranlıkta ahşap cepheli dükkânların sıralandığı yeniden inşa edilmiş arnavut kaldırımı bir sokak."
 imageCaption: "Dükkân dükkân yeniden ayağa kaldırılan, yeniden inşa edilmiş Çarshia."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 2000’ler boyunca **Çarshia e Madhe**, geri dönen aileler ve Cultural Heritage without Borders gibi miras kuruluşları eliyle — dükkân dükkân, özgün sokak planı üzerinde — yeniden inşa edilir. Eski malzemeler, yani taş, ahşap ve kurşun yeniden kullanılır; **2009**’da saat kulesi de eski zemininde bir kez daha yükseltilir.

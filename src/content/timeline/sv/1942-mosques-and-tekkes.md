@@ -11,13 +11,10 @@ sources:
     url: https://www.tyb.org.tr/camiler-ve-tekkeler-sehri-yakova-13135h.htm
   - label: 'Bektashism in Albania — Wikipedia'
     url: https://en.wikipedia.org/wiki/Bektashism_in_Albania
-image: ../../../assets/photos/ownMosque.jpg
+image: ../../../assets/illustrations/timeline/minaret.png
 imageAlt: "En hög, smal minaret som reser sig mot en dramatisk kvällshimmel, med bergen bakom."
 imageCaption: "En minaret över gamla staden — Gjakovas många moskéer, räknade 1942."
-imageCredit:
-  author: "Jonas Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 Trots alla omvälvningar bär Gjakova sin gamla karaktär långt in i 1900-talet: en stad av tro. En räkning från **1942** noterar omkring **trettionio moskéer** och **fjorton *tekker*** — dervischkloster — tillhörande sex olika mystiska ordnar, i en stad med omkring trettiofemtusen invånare. Bland dem finns hus som tillhör **Saadi**-, **Rifai**- och **Bektashi**-ordnarna; **Stora tekken** (*Teqja e Madhe*), ett Saadi-kloster, är den mest kända av alla. Få platser på Balkan var så tätt vävda av bönehus och sufiska konvent; i århundraden hade böneutropet satt takten för basaren nedanför.

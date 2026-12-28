@@ -11,13 +11,10 @@ sources:
     url: https://isamveri.org/pdfdrg/D00221/2019_2/2019_2_KARAASLANM.pdf
   - label: 'Hadum Mosque — Wikipedia'
     url: https://en.wikipedia.org/wiki/Hadum_Mosque
-image: ../../../assets/photos/ownLibrary.jpg
+image: ../../../assets/illustrations/timeline/hadum-library.png
 imageAlt: "Den återuppbyggda åttkantiga Hadum-biblioteksbyggnaden bland träd, med tegeltak och stengrund."
 imageCaption: "Det återuppbyggda Hadum-biblioteket bredvid moskén."
-imageCredit:
-  author: "Jonas Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 Det som gick förlorat 1999 kunde inte återvinnas — handskrifterna var borta för gott. Men **biblioteket** självt återvänder: återuppbyggt efter sin ursprungliga utformning av Turkiets generaldirektorat för fromma stiftelser (*Vakıflar Genel Müdürlüğü*) och återöppnat **2016**, på samma mark där Hadum Sylejman Aga hade stiftat det 1595. Under samma år bygger direktoratet också upp den lilla medresan igen och restaurerar flera av stadens osmanska moskéer.

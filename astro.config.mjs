@@ -122,8 +122,6 @@ export default defineConfig({
         defaultLocale: 'en',
         locales: { en: 'en', sq: 'sq', de: 'de', tr: 'tr', sv: 'sv' },
       },
-      // Freshness + importance hints. lastmod is the build time (a per-page
-      // lastmod would require reading content mtimes — a future refinement).
       // Priority: home > places (the core content) > everything else.
       serialize(item) {
         const bare = new URL(item.url).pathname.replace(/^\/(sq|de|tr|sv)(?=\/|$)/, '') || '/';
@@ -133,7 +131,7 @@ export default defineConfig({
         const slash = (/** @type {string} */ u) => (u.endsWith('/') ? u : `${u}/`);
         item.url = slash(item.url);
         if (item.links) item.links = item.links.map((l) => ({ ...l, url: slash(l.url) }));
-        item.lastmod = new Date().toISOString();
+        // Omit lastmod until each translation has a reliable content revision date.
         item.priority = bare === '/' ? 1.0 : bare.startsWith('/places') ? 0.8 : 0.6;
         // changefreq is typed as the `sitemap` package's EnumChangefreq; the
         // string value is correct, so cast the literal to satisfy the checker.

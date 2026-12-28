@@ -11,13 +11,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Old_Bazaar,_Gjakova
   - label: 'Kulla e orës në Gjakovë — Wikipedia (sq)'
     url: https://sq.wikipedia.org/wiki/Kulla_e_or%C3%ABs_n%C3%AB_Gjakov%C3%AB
-image: ../../../assets/photos/ownBazaar.jpg
+image: ../../../assets/illustrations/timeline/rebuilt-bazaar.png
 imageAlt: "Eine wiederaufgebaute gepflasterte Gasse mit holzverkleideten Läden in Gjakovas altem Basar in der Abenddämmerung."
 imageCaption: "Die wiederaufgebaute Çarshia, Laden um Laden neu errichtet."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 Im Laufe der 2000er wird die **Çarshia e Madhe** wiederaufgebaut — Laden um Laden, nach ihrem ursprünglichen Straßenverlauf, durch zurückkehrende Familien und Denkmalschutzorganisationen wie Cultural Heritage without Borders. Die alten Materialien aus Stein, Holz und Blei kommen erneut zum Einsatz; **2009** wird der Uhrturm auf seinem alten Grund wieder errichtet.

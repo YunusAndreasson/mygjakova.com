@@ -11,13 +11,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Hadum_Mosque
   - label: 'Cultural Heritage without Borders Kosova'
     url: https://chwbkosova.org/
-image: ../../../assets/photos/ownHadumInt.jpg
-imageAlt: "Hadım Camii’nin bezeli iç mekânı — oymalı ahşap minberi ve hat sanatıyla kaplı duvarları."
+image: ../../../assets/illustrations/timeline/hadum-interior.png
+imageAlt: "Hadım Camii’nin boyalı kemerleri altındaki ahşap oyma minber."
 imageCaption: "Restore edilmiş Hadım Camii’nin içi, bezemeli süslemeleri yeniden canlandırılmış halde."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 **2003**’te, İsveçli sivil toplum kuruluşu **Cultural Heritage without Borders**, Packard Humanities Institute ile birlikte, terk edilmiş ve savaşta hasar görmüş Hadım külliyesini devralır ve **2005**’te tamamlayarak caminin kendisini uluslararası koruma standartlarında restore eder. Vurulup koparılan **minare**, kubbe, bezeli **revak**, pencereler ve duvarlı avlu onarılır; iç mekânın nadir duvar resimleri yeniden canlandırılır.

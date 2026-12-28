@@ -7,6 +7,9 @@ const lang = 'de' as const;
 const t = useTranslations(lang);
 ---
 
-<BaseLayout metaTitle={t('home.metaTitle')}>
+<BaseLayout
+  metaTitle={t('home.metaTitle')}
+  description="Entdecke die Altstadt von Gjakova im Kosovo. Vom Großen Basar zur Hadum-Moschee und zum Uhrturm – mit Karte, Fotos und Geschichten zu den Sehenswürdigkeiten."
+>
   <HomeView lang={lang} />
 </BaseLayout>

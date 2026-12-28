@@ -11,13 +11,10 @@ sources:
     url: https://isamveri.org/pdfdrg/D00221/2019_2/2019_2_KARAASLANM.pdf
   - label: 'Hadum Mosque — Wikipedia'
     url: https://en.wikipedia.org/wiki/Hadum_Mosque
-image: ../../../assets/photos/ownLibrary.jpg
+image: ../../../assets/illustrations/timeline/hadum-library.png
 imageAlt: "Ağaçların arasında, kiremit çatısı ve taş kaidesiyle yeniden inşa edilmiş sekizgen Hadım kütüphanesi binası."
 imageCaption: "Caminin yanında, yeniden inşa edilmiş Hadım kütüphanesi."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 1999’da kaybedilen geri getirilemezdi — elyazmaları büsbütün yok olmuştu. Ama **kütüphane**nin kendisi geri döner: Türkiye’nin Vakıflar Genel Müdürlüğü tarafından özgün tasarımına uygun olarak yeniden inşa edilir ve Hadım Süleyman Ağa’nın 1595’te vakfettiği aynı zemin üzerinde **2016**’da yeniden açılır. Aynı yıllarda müdürlük, küçük medreseyi de yeniden inşa eder ve kentin Osmanlı camilerinden birkaçını restore eder.

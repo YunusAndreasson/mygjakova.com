@@ -11,13 +11,10 @@ sources:
     url: https://sq.wikipedia.org/wiki/Xhamia_e_Hadumit
   - label: 'Cultural Heritage without Borders Kosova'
     url: https://chwbkosova.org/
-image: ../../../assets/photos/ownHadumInt.jpg
-imageAlt: "Brendia e pikturuar e Xhamisë së Hadumit — minberi i gdhendur prej druri dhe muret me kaligrafi."
+image: ../../../assets/illustrations/timeline/hadum-interior.png
+imageAlt: "Minberi i gdhendur prej druri nën harqet e pikturuara të Xhamisë së Hadumit."
 imageCaption: "Brenda Xhamisë së restauruar të Hadumit, me zbukurimin e pikturuar të rikthyer."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 Më **2003** OJQ-ja suedeze **Cultural Heritage without Borders**, bashkë me Packard Humanities Institute, merr përsipër kompleksin e braktisur e të dëmtuar nga lufta të Hadumit dhe e restauron vetë xhaminë sipas standardeve ndërkombëtare të konservimit, duke përfunduar më **2005**. **Minarja** e qëlluar, kubeja, **hajati** i pikturuar, dritaret dhe oborri i rrethuar me mur riparohen, dhe pikturat e rralla murale të brendisë kthehen.

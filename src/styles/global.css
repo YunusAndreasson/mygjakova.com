@@ -141,7 +141,8 @@
     --gap-body: var(--space-sm);
 
     /* Sticky header height — single source for every offset that aligns to it. */
-    --header-h: clamp(4.25rem, 6vw, 5.5rem);
+    --header-inset: env(safe-area-inset-top, 0px);
+    --header-h: calc(clamp(4.25rem, 6vw, 5.5rem) + var(--header-inset));
 
     /* Request-free paper grain (inline SVG noise). Layered very faintly under
        the content to give the warm paper a tactile surface — never a pattern. */
@@ -174,6 +175,23 @@
        below the sticky header (--header-h) rather than hidden beneath it. */
     scroll-padding-block-start: calc(var(--header-h) + var(--space-md));
     background-color: var(--color-paper);
+  }
+
+  /* Keep the canvas behind the iPhone status bar the same tone as the hero. */
+  html.home {
+    --footer-gap: 0;
+    color-scheme: dark;
+    background-color: #302013;
+  }
+
+  html.home body {
+    background-color: inherit;
+    color-scheme: light;
+  }
+
+  html.home main {
+    background-color: var(--color-paper);
+    padding-block-end: var(--space-4xl);
   }
 
   body {

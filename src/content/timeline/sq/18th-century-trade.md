@@ -11,13 +11,10 @@ sources:
     url: https://monumentetkulturore.com/gjakove/teresia-urbanistike-carshia-e-madhe/
   - label: 'Komuna e Gjakovës — Historiku'
     url: https://kk.rks-gov.net/gjakove/qyteti-2/historiku-2/
-image: ../../../assets/photos/ownBazaar2.jpg
-imageAlt: "Një rrugicë e çarshisë me dyqane me fasada druri, një burrë i ulur para njërit nën një qiell dramatik."
-imageCaption: "Çarshia e Madhe — zanatet dhe tregtia që e bënë pasurinë e Gjakovës."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+image: ../../../assets/illustrations/timeline/bazaar-trade.png
+imageAlt: "Një tregtar prin një kalë të ngarkuar pranë dyqaneve me enë bakri dhe qilima."
+imageCaption: "Një skenë e përfytyruar në Çarshinë e Madhe në shekullin XVIII."
+imageCredit: illustration
 ---
 
 Përgjatë shekullit të tetëmbëdhjetë *çarshia* arrin kulmin: gati një kilometër rrugicash me kalldrëm dhe ndonjë **pesëqind dyqane**, të renditura lirshëm sipas zanatit. Gjakova shtrihet në rrugën e karvanëve mes Shkodrës dhe Stambollit, dhe *esnafët* e saj — zejet e organizuara — ia bëjnë emrin.

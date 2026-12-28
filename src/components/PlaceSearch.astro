@@ -50,12 +50,13 @@ const places = await getPlaces(lang);
 <style>
   button { display: grid; place-items: center; cursor: pointer; inline-size: 44px; block-size: 44px; }
   dialog {
-    margin: 12svh auto auto;
+    margin: max(12dvh, env(safe-area-inset-top)) auto auto;
     border-radius: 1rem;
     color: var(--color-ink);
     background: var(--color-paper);
     inline-size: min(92vw, 36rem);
-    max-block-size: 75svh;
+    max-block-size: min(75dvh, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+    overscroll-behavior: contain;
   }
   dialog::backdrop { background: #180e0899; backdrop-filter: blur(5px); }
   form, a:not([hidden]) { display: flex; align-items: center; gap: .75rem; }

@@ -9,13 +9,10 @@ sources:
     url: https://monumentetkulturore.com/gjakove/kulla-e-sahatit/
   - label: 'Old Bazaar, Gjakova — Wikipedia'
     url: https://en.wikipedia.org/wiki/Old_Bazaar,_Gjakova
-image: ../../../assets/photos/ownClock.jpg
-imageAlt: "The stone clock tower above the river embankment at dusk."
+image: ../../../assets/illustrations/river-and-clock-tower.png
+imageAlt: "A footbridge crosses the river below the clock tower and tiled roofs."
 imageCaption: "The clock tower (Sahat Kulla), rebuilt after 1999 on its 1597 site."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 Barely two years after the mosque, in **1597**, a stone **clock tower** — *Kulla e Sahatit* — rises beside the bazaar on the open ground still known as *Fusha e Sahatit*, the Field of the Clock. Some thirty metres tall, with a wooden belfry and a lead-covered roof, it is raised to call the five daily prayers and to keep the market's time.

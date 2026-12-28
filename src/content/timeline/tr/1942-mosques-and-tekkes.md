@@ -11,13 +11,10 @@ sources:
     url: https://www.tyb.org.tr/camiler-ve-tekkeler-sehri-yakova-13135h.htm
   - label: 'Bektashism in Albania — Wikipedia'
     url: https://en.wikipedia.org/wiki/Bektashism_in_Albania
-image: ../../../assets/photos/ownMosque.jpg
+image: ../../../assets/illustrations/timeline/minaret.png
 imageAlt: "Dramatik bir akşam göğüne karşı yükselen, arkasında dağların durduğu uzun ve ince bir cami minaresi."
 imageCaption: "Eski şehrin üzerinde bir minare — Gjakova’nın 1942’de sayılan pek çok camisinden biri."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 Tüm çalkantılarına rağmen Gjakova, eski karakterini yirminci yüzyılın derinliklerine kadar taşır: bir inanç şehri. **1942** tarihli bir sayım, otuz beş bin nüfuslu bir kentte, altı ayrı tasavvuf tarikatına bağlı yaklaşık **otuz dokuz cami** ve dervişlerin dergâhları olan **on dört *tekke*** kaydeder. Bunların arasında **Saadi**, **Rifai** ve **Bektaşi** tarikatlarının dergâhları vardır; bir Saadi tekkesi olan **Büyük Tekke** (*Teqja e Madhe*) ise hepsinin en tanınmışıdır. Balkanlar’da pek az yer ibadethaneler ve Sufi tekkeleriyle bu denli sık dokunmuştu; yüzyıllar boyunca ezan sesi, aşağıdaki çarşının ritmini belirlemişti.

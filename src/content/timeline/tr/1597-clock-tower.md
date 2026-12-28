@@ -9,13 +9,10 @@ sources:
     url: https://monumentetkulturore.com/gjakove/kulla-e-sahatit/
   - label: 'Old Bazaar, Gjakova — Wikipedia'
     url: https://en.wikipedia.org/wiki/Old_Bazaar,_Gjakova
-image: ../../../assets/photos/ownClock.jpg
-imageAlt: "Nehir kıyısının üzerinde alacakaranlıkta yükselen taş saat kulesi."
+image: ../../../assets/illustrations/river-and-clock-tower.png
+imageAlt: "Saat Kulesi ve kiremit çatıların aşağısında nehrin üzerinden geçen bir yaya köprüsü."
 imageCaption: "1999’dan sonra 1597’deki yerinde yeniden inşa edilen saat kulesi (Sahat Kulla)."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 Camiden yalnızca iki yıl sonra, **1597**’de, çarşının yanında, hâlâ *Fusha e Sahatit*, yani Saat Meydanı diye bilinen açık alanda taştan bir **saat kulesi** — *Kulla e Sahatit* — yükselir. Ahşap bir çan köşkü ve kurşun kaplı bir çatıyla yaklaşık otuz metre yüksekliğinde olan kule, beş vakit namazı haber vermek ve pazarın saatini tutmak için dikilmiştir.

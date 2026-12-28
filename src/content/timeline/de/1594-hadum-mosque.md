@@ -11,13 +11,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Old_Bazaar,_Gjakova
   - label: 'Hadum Mosque — Wikipedia'
     url: https://en.wikipedia.org/wiki/Hadum_Mosque
-image: ../../../assets/photos/ownHadum.jpg
+image: ../../../assets/illustrations/timeline/hadum-portico.png
 imageAlt: "Der bogengeschmückte, bemalte Portikus der Hadum-Moschee in der Abenddämmerung, eine Zypresse daneben."
 imageCaption: "Süleyman Agas Stiftung — die Hadum-Moschee, um die der Basar wuchs."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 Im Jahr **1003 AH — 1594–95 —** wird Gjakova in den Rang einer *Kasaba*, einer Marktstadt, erhoben. Der Mann, der sie dazu macht, ist **Hadum Sylejman Aga** (Hadım Süleyman Ağa *Bizebân*, „der Stumme"), ein Hofbeamter, geboren als christlicher Junge im nahen Dorf Guska, in die Knabenlese (Devșirme) aufgenommen und bis in den Haushalt von Sultan Murad III. aufgestiegen. Er stiftet eine *Stiftung (Vakıf)* — eine wohltätige Stiftung —, die mit einem Schlag eine Moschee, ein Kolleg, eine Bibliothek, eine Schule, einen Raum für den Zeitmesser, ein Badehaus, eine Herberge und eine Reihe von Läden in die offene Ebene pflanzt. Der Basar wächst um sie herum; die Stadt folgt.

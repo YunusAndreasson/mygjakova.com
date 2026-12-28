@@ -1,0 +1,29 @@
+# Gjakova
+
+> A multilingual guide to Gjakova in Kosovo, also known as Đakovica. Explore the old town, its architecture and the history of the city.
+
+## Planning a visit
+
+- [Gjakova](https://mygjakova.com/): Introduction to the city.
+- [Visitor guide](https://mygjakova.com/visit/): Practical information for planning a trip.
+- [Places](https://mygjakova.com/places/): Guide to landmarks and places around Gjakova.
+- [Timeline](https://mygjakova.com/timeline/): Historical events in chronological order.
+- [About the guide](https://mygjakova.com/about/)
+
+## Historic places
+
+- [Grand Bazaar](https://mygjakova.com/places/grand-bazaar/): The old market district.
+- [Hadum Mosque](https://mygjakova.com/places/hadum-mosque/)
+- [Terzi Bridge](https://mygjakova.com/places/terzi-bridge/)
+- [Kulla](https://mygjakova.com/places/kulla/): Traditional tower houses.
+
+## Other languages
+
+- [Shqip](https://mygjakova.com/sq/)
+- [Deutsch](https://mygjakova.com/de/)
+- [Svenska](https://mygjakova.com/sv/)
+- [Türkçe](https://mygjakova.com/tr/)
+
+## Optional
+
+- [Sitemap index](https://mygjakova.com/sitemap-index.xml): All language editions.

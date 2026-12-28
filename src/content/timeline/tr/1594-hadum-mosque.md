@@ -11,13 +11,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Old_Bazaar,_Gjakova
   - label: 'Hadum Mosque — Wikipedia'
     url: https://en.wikipedia.org/wiki/Hadum_Mosque
-image: ../../../assets/photos/ownHadum.jpg
+image: ../../../assets/illustrations/timeline/hadum-portico.png
 imageAlt: "Hadım Camii’nin kemerli, nakışlı revakı alacakaranlıkta, yanında bir servi."
 imageCaption: "Süleyman Ağa’nın vakfı — çarşının çevresinde büyüdüğü Hadım Camii."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 **Hicri 1003 — 1594–95 —** yılında Gjakova *kasaba* mertebesine, yani bir pazar kasabası rütbesine yükseltilir. Onu kasaba yapan adam, **Hadım Süleyman Ağa**’dır (Hadım Süleyman Ağa *Bizebân*, "dilsiz") — yakındaki Guska köyünde Hristiyan bir çocuk olarak doğmuş, *devşirme* ile alınmış ve Sultan III. Murad’ın sarayına kadar yükselmiş bir saray görevlisi. Açık ovaya tek bir hamlede bir cami, bir medrese, bir kütüphane, bir mektep, bir muvakkithane, bir hamam, bir han ve bir sıra dükkân kuran bir *vakıf* — bir hayır vakfı — kurar. Çarşı bunların çevresinde büyür; kasaba da onu izler.

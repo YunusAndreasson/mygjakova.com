@@ -11,13 +11,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Hadum_Mosque
   - label: 'Cultural Heritage without Borders Kosova'
     url: https://chwbkosova.org/
-image: ../../../assets/photos/ownHadumInt.jpg
-imageAlt: "Hadum-moskéns målade interiör — dess snidade minber i trä och väggar av kalligrafi."
+image: ../../../assets/illustrations/timeline/hadum-interior.png
+imageAlt: "Den snidade predikstolen i trä under målade valv i Hadum-moskén."
 imageCaption: "Inne i den restaurerade Hadum-moskén, med sin målade dekor återställd."
-imageCredit:
-  author: "Jonas Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 År **2003** tar den svenska organisationen **Cultural Heritage without Borders**, tillsammans med Packard Humanities Institute, över det övergivna, krigsskadade Hadum-komplexet och restaurerar själva moskén enligt internationell konserveringsstandard, klart **2005**. Den bortskjutna **minareten**, kupolen, den målade **portiken**, fönstren och den murade gården repareras, och interiörens sällsynta väggmålningar återställs.

@@ -11,13 +11,10 @@ sources:
     url: https://monumentetkulturore.com/gjakove/teresia-urbanistike-carshia-e-madhe/
   - label: 'Kulla e orës në Gjakovë — Wikipedia (sq)'
     url: https://sq.wikipedia.org/wiki/Kulla_e_or%C3%ABs_n%C3%AB_Gjakov%C3%AB
-image: ../../../assets/photos/ownBazaar.jpg
+image: ../../../assets/illustrations/timeline/rebuilt-bazaar.png
 imageAlt: "Një rrugicë e rindërtuar me kalldrëm e dyqane me fasada druri në çarshinë e vjetër të Gjakovës, në muzg."
 imageCaption: "Çarshia e rindërtuar, e ringritur dyqan pas dyqani."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 Përgjatë viteve 2000 **Çarshia e Madhe** rindërtohet — dyqan pas dyqani, mbi planin e saj origjinal të rrugëve, nga familjet që kthehen dhe nga organizma të trashëgimisë si Cultural Heritage without Borders. Materialet e vjetra — guri, druri dhe plumbi — përdoren sërish; më **2009** kulla e sahatit ngrihet edhe një herë mbi truallin e vet të vjetër.

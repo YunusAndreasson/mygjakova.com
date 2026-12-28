@@ -11,13 +11,10 @@ sources:
     url: https://sq.wikipedia.org/wiki/Xhamia_e_Hadumit
   - label: 'Çarshia e Madhe — Monumentet Kulturore'
     url: https://monumentetkulturore.com/gjakove/teresia-urbanistike-carshia-e-madhe/
-image: ../../../assets/photos/ownHadum.jpg
+image: ../../../assets/illustrations/timeline/hadum-portico.png
 imageAlt: "Portiku me harqe i pikturuar i Xhamisë së Hadumit në muzg, me një selvi pranë."
 imageCaption: "Vakëfi i Sylejman Agës — Xhamia e Hadumit rreth së cilës u rrit çarshia."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 Në **1003 hixhri — 1594–95 —** Gjakova ngrihet në rangun e *kasabasë*, qytet tregu. Njeriu që e bën të tillë është **Hadum Sylejman Aga** (Hadım Süleyman Ağa *Bizebân*, «memeci»), funksionar i oborrit i lindur fëmijë i krishterë në fshatin e afërt të Guskës, i marrë në *devshirme* dhe i ngjitur deri te oborri i sulltan Muratit III. Ai vakëfon një fondacion bamirës që mbjell përnjëherë një xhami, një medrese, një bibliotekë, një mejtep, një muvakithane, një hamam, një han dhe një varg dyqanesh në rrafshin e hapur. Çarshia rritet rreth tyre; qyteti i vjen pas.

@@ -11,13 +11,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Culture_of_Gjakova
   - label: 'Komuna e Gjakovës — Historiku'
     url: https://kk.rks-gov.net/gjakove/qyteti-2/historiku-2/
-image: ../../../assets/photos/ownBazaar2.jpg
-imageAlt: "A bazaar lane of timber-fronted shops, a man resting outside one under a dramatic sky."
-imageCaption: "The Grand Bazaar — the crafts and trade that made Gjakova's wealth."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+image: ../../../assets/illustrations/timeline/bazaar-trade.png
+imageAlt: "A merchant leads a packhorse past stalls selling copperware and woven rugs."
+imageCaption: "An imagined scene in the Grand Bazaar in the 18th century."
+imageCredit: illustration
 ---
 
 Through the eighteenth century the *çarshia* reaches its height: nearly a kilometre of cobbled lanes and some **five hundred shops**, loosely sorted by trade. Gjakova sits on the caravan road between Shkodër and Istanbul, and its *esnaf* — the craft guilds — make its name.

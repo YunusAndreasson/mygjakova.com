@@ -9,13 +9,10 @@ sources:
     url: https://monumentetkulturore.com/gjakove/kulla-e-sahatit/
   - label: 'Kulla e orës në Gjakovë — Wikipedia (sq)'
     url: https://sq.wikipedia.org/wiki/Kulla_e_or%C3%ABs_n%C3%AB_Gjakov%C3%AB
-image: ../../../assets/photos/ownClock.jpg
-imageAlt: "Kulla e gurtë e Sahatit mbi argjinaturën e lumit në muzg."
+image: ../../../assets/illustrations/river-and-clock-tower.png
+imageAlt: "Një urë këmbësorësh mbi lumë, me Kullën e Sahatit dhe çatitë me tjegulla në sfond."
 imageCaption: "Kulla e Sahatit, e rindërtuar pas vitit 1999 në vendin e saj të vitit 1597."
-imageCredit:
-  author: "Yunus Andreasson"
-  source: "@andreasson.photo"
-  url: "https://www.instagram.com/andreasson.photo/"
+imageCredit: illustration
 ---
 
 Mezi dy vjet pas xhamisë, më **1597**, një **kullë guri me sahat** — *Kulla e Sahatit* — ngrihet pranë çarshisë, në truallin e hapur që ende njihet si *Fusha e Sahatit*. Rreth tridhjetë metra e lartë, me një këmbanore druri dhe një çati të mbuluar me plumb, ajo ngrihet për të thirrur pesë kohët e namazit dhe për të mbajtur kohën e tregut.

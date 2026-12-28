@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import PageHeader from '~/components/PageHeader.astro';
 import Sources from '~/components/Sources.astro';
 import Figure from '~/components/Figure.astro';
+import { illustrationCredit } from '~/lib/maker';
 import { getTimeline } from '~/lib/collections';
 import { useTranslations, type Locale } from '~/i18n/utils';
 
@@ -44,8 +45,8 @@ const rendered = await Promise.all(
                   src={data.image}
                   alt={data.imageAlt ?? data.title}
                   caption={data.imageCaption}
-                  credit={data.imageCredit}
-                  sizes="(min-width: 60rem) 40rem, 90vw"
+                  credit={data.imageCredit === 'illustration' ? illustrationCredit(lang) : data.imageCredit}
+                  sizes="(min-width: 48rem) 40rem, 84vw"
                 />
               </div>
             )}
