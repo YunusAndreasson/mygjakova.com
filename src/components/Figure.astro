@@ -17,8 +17,6 @@ interface Props {
   credit?: Credit;
   widths?: number[];
   sizes?: string;
-  loading?: 'lazy' | 'eager';
-  class?: string;
 }
 
 const {
@@ -28,20 +26,18 @@ const {
   credit,
   widths = [480, 768, 1024, 1280],
   sizes = '(min-width: 60rem) 44rem, 92vw',
-  loading = 'lazy',
-  class: className,
 } = Astro.props;
 
 const hasCaption = Boolean(caption || credit);
 ---
 
-<figure class:list={['figure', className]}>
+<figure class="figure">
   <Image
     src={src}
     alt={alt}
     widths={widths}
     sizes={sizes}
-    loading={loading}
+    loading="lazy"
     decoding="async"
     class="figure__img"
   />

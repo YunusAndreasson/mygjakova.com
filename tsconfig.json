@@ -4,6 +4,9 @@
   "exclude": ["dist"],
   "compilerOptions": {
     "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "allowUnreachableCode": false,
     "baseUrl": ".",
     "paths": {
       "~/*": ["src/*"]

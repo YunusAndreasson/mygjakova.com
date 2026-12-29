@@ -28,9 +28,10 @@ culture. Static Astro site on Cloudflare Workers. The only server code,
 | `pnpm check` | `astro check` (type + content errors). Run before committing. |
 | `pnpm lint` | Biome lint + format check on JS/TS/JSON. (`.astro` is covered by `pnpm check`; CSS by the Tailwind pipeline.) |
 | `pnpm lint:fix` | Biome — apply safe lint fixes and format. |
+| `pnpm deadcode` | knip: files, exports, types and packages nothing uses (`knip.jsonc`). |
 | `pnpm test` | Vitest unit tests (`tests/**`). |
 | `pnpm build` | Static build into `dist/`. |
-| `pnpm verify` | Full check in one command: lint + check + test + build + a check of the build (`scripts/check-dist.mjs`). Run before finishing. |
+| `pnpm verify` | Full check in one command: lint + check + deadcode + test + build + a check of the build (`scripts/check-dist.mjs`). Run before finishing. |
 | `pnpm ship:dry` | After `verify`: publishing without the upload. Cloudflare's own runtime serves the site on this machine and the publish checks run against it. No login needed; CI runs it too. |
 | `pnpm ship` | `verify`, then publish (see Deploy). Ask first. |
 | `pnpm ship:check` | Asks mygjakova.com whether it serves the build in `dist/`, from the Worker. Changes nothing. |
@@ -60,11 +61,11 @@ culture. Static Astro site on Cloudflare Workers. The only server code,
 - Collections defined in `src/content.config.ts` (Astro content layer + `glob` loader).
 - Organised **by locale folder**: `src/content/<collection>/<locale>/<slug>.md`. The
   entry `id` is `"<locale>/<slug>"`; helpers in `src/lib/collections.ts`
-  (`getPlaces(lang)`, `getTimeline(lang)`, `entrySlug`, `entryLocale`).
+  (`getPlaces(lang)`, `getTimeline(lang)`, `entrySlug`).
 - `places` = guide pages; `timeline` = historical events. Hero images are **optional**:
   drop a real photo into `src/assets/places/` and set `hero:` (relative path) in the
   markdown. When `hero` is absent, `PlaceholderPlate.astro` renders an intentional
-  typographic/duotone "plate" (no image request) keyed by `category` — so the design
+  duotone "plate" (no image request) keyed by `category` — so the design
   reads as deliberate, not as a missing photo, until real photography arrives.
 - **Search titles:** places take optional `metaTitle` (full `<title>`, used verbatim) and
   `metaDescription` (replaces `summary` in the meta description), worded around real search

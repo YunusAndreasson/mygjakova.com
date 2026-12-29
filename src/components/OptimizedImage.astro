@@ -9,7 +9,6 @@ interface Props {
   widths?: number[];
   /** `sizes` attribute; tune per layout slot for correct selection. */
   sizes?: string;
-  loading?: 'lazy' | 'eager';
   /** Mark above-the-fold images to skip lazy-loading and hint the browser. */
   priority?: boolean;
   class?: string;
@@ -20,12 +19,9 @@ const {
   alt,
   widths = [480, 768, 1024, 1440, 1920],
   sizes = '100vw',
-  loading,
   priority = false,
   class: className,
 } = Astro.props;
-
-const resolvedLoading = loading ?? (priority ? 'eager' : 'lazy');
 ---
 
 <figure class:list={['oimg', className]}>
@@ -34,7 +30,7 @@ const resolvedLoading = loading ?? (priority ? 'eager' : 'lazy');
     alt={alt}
     widths={widths}
     sizes={sizes}
-    loading={resolvedLoading}
+    loading={priority ? 'eager' : 'lazy'}
     decoding="async"
     fetchpriority={priority ? 'high' : 'auto'}
   />

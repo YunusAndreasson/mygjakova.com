@@ -17,14 +17,10 @@
   --font-sans: var(--ff-sans), system-ui, sans-serif;
 
   /* Fluid display sizes (clamp: min, preferred, max) */
-  --text-hero: clamp(2.75rem, 1.6rem + 5.6vw, 6rem);
-  --text-hero--line-height: 0.98;
-  --text-hero--letter-spacing: -0.02em;
   --text-display: clamp(2rem, 1.2rem + 3.6vw, 3.75rem);
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.015em;
   --text-eyebrow: 0.78rem;
-  --text-eyebrow--line-height: 1.2;
   --text-eyebrow--letter-spacing: 0.18em;
 
   /* --- Warm neutral ramp: paper → ink ------------------------------------ */
@@ -42,9 +38,7 @@
 
   /* --- Terracotta: primary accent ---------------------------------------- */
   --color-terracotta-50: #fbefe9;
-  --color-terracotta-100: #f4d8cb;
   --color-terracotta-200: #eab9a3;
-  --color-terracotta-300: #dd9474;
   --color-terracotta-400: #c9714a;
   --color-terracotta-500: #ba4826; /* brand */
   --color-terracotta-600: #a33c1c;
@@ -52,10 +46,8 @@
   --color-terracotta-800: #5f2c18;
 
   /* --- Brass: secondary accent ------------------------------------------- */
-  --color-brass-200: #e7d6a6;
   --color-brass-300: #d8be7e;
   --color-brass-400: #c5a65c;
-  --color-brass-500: #b08d3f; /* brand */
   --color-brass-600: #927231;
   --color-brass-700: #715724;
 
@@ -72,7 +64,6 @@
   --radius-sm: 0.75rem;
   --radius-md: 1rem;
   --radius-lg: 1.5rem;
-  --radius-xl: 2rem;
   --shadow-soft: 0 1px 2px rgb(43 38 32 / 0.06), 0 8px 24px -12px rgb(43 38 32 / 0.18);
   --shadow-lift: 0 2px 4px rgb(43 38 32 / 0.08), 0 24px 48px -20px rgb(43 38 32 / 0.28);
 
@@ -80,7 +71,7 @@
   --spacing-measure: 68ch;
 
   /* --- Spacing scale: geometric on √2 from a 0.5rem (8px) seed -------------
-     Two steps = ×2, since (√2)² = 2 — the doubling spine xs→md→xl→3xl→5xl is
+     Two steps = ×2, since (√2)² = 2 — the doubling spine xs→md→xl→3xl is
      the eight-point-star proportion turned into rhythm. Defined here so the
      scale also generates spacing utilities; consumed site-wide via var(). */
   --space-3xs: 0.25rem; /* 4   · step −2 */
@@ -93,7 +84,6 @@
   --space-2xl: 2.75rem; /* 44  · step 5 */
   --space-3xl: 4rem; /* 64  · step 6 → ×2 xl */
   --space-4xl: 5.5rem; /* 88  · step 7 */
-  --space-5xl: 8rem; /* 128 · step 8 → ×2 3xl */
 }
 
 /* ===========================================================================
@@ -115,14 +105,11 @@
        cards, nav underline, reveals) reads as one consistent system. */
     --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
     --dur: 0.18s;
-    --dur-slow: 0.4s;
 
     /* --- Fluid spacing: one clamp shape, derived from the √2 scale ----------
        Collapses what were seven ad-hoc clamp ratios into a single family so
        every responsive gap/pad reads as one system (slopes in a narrow band). */
     --space-section: clamp(2.75rem, 1.25rem + 5vw, 5rem); /* canonical section rhythm */
-    --space-section-lg: clamp(4rem, 2rem + 6.5vw, 7rem); /* hero band only */
-    --space-flow: clamp(1.5rem, 1rem + 1.6vw, 2.5rem); /* block-to-block flow */
     --space-pad-card: clamp(1.5rem, 1rem + 1.5vw, 2rem); /* padded panels (facts box) */
 
     /* Measure / width tokens — three reading measures + structural widths. */
@@ -133,12 +120,9 @@
 
     /* Gap tokens — grid/flex gaps drawn from the same scale. */
     --gap-card: var(--space-lg); /* card grids + related places */
-    --gap-grid-lg: clamp(2rem, 1rem + 4vw, 4rem); /* hero 2-col */
     --gap-layout: clamp(1.5rem, 0.5rem + 3.5vw, 3.5rem); /* article + sidebar */
     --gap-rail: clamp(1rem, 0.5rem + 1.5vw, 2rem); /* timeline 2-col */
-    --gap-nav: var(--space-lg);
     --gap-footer: var(--space-xl);
-    --gap-body: var(--space-sm);
 
     /* Sticky header height — single source for every offset that aligns to it. */
     --header-inset: env(safe-area-inset-top, 0px);
@@ -373,13 +357,6 @@
   }
   .btn--primary:hover {
     background: var(--color-terracotta-600);
-  }
-  .btn--ghost {
-    border-color: var(--color-sand-400);
-    color: var(--color-ink);
-  }
-  .btn--ghost:hover {
-    border-color: var(--color-ink);
   }
 
   /* Long-form article styling (used by guide pages / timeline entries) */

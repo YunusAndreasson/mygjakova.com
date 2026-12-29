@@ -57,7 +57,6 @@ export const ui = {
     'a11y.close': 'Close',
     'a11y.primaryNav': 'Primary',
     'a11y.footerNav': 'Footer',
-    'a11y.followNav': 'Follow the maker',
     'lang.label': 'Language',
 
     'footer.rights': 'All rights reserved.',
@@ -149,7 +148,6 @@ export const ui = {
     'a11y.close': 'Mbyll',
     'a11y.primaryNav': 'Kryesore',
     'a11y.footerNav': 'Fundi i faqes',
-    'a11y.followNav': 'Ndiq krijuesin',
     'lang.label': 'Gjuha',
 
     'footer.rights': 'Të gjitha të drejtat e rezervuara.',
@@ -242,7 +240,6 @@ export const ui = {
     'a11y.close': 'Schließen',
     'a11y.primaryNav': 'Hauptnavigation',
     'a11y.footerNav': 'Fußzeile',
-    'a11y.followNav': 'Dem Macher folgen',
     'lang.label': 'Sprache',
 
     'footer.rights': 'Alle Rechte vorbehalten.',
@@ -336,7 +333,6 @@ export const ui = {
     'a11y.close': 'Kapat',
     'a11y.primaryNav': 'Ana gezinme',
     'a11y.footerNav': 'Alt bilgi',
-    'a11y.followNav': 'Yapımcıyı takip et',
     'lang.label': 'Dil',
 
     'footer.rights': 'Tüm hakları saklıdır.',
@@ -429,7 +425,6 @@ export const ui = {
     'a11y.close': 'Stäng',
     'a11y.primaryNav': 'Huvudmeny',
     'a11y.footerNav': 'Sidfot',
-    'a11y.followNav': 'Följ skaparen',
     'lang.label': 'Språk',
 
     'footer.rights': 'Alla rättigheter förbehållna.',

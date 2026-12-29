@@ -1,0 +1,8 @@
+{
+  // Unused files, exports, types and packages: `pnpm deadcode`, part of `pnpm verify`.
+  // Astro, Vitest and the scripts in package.json are found by knip itself.
+  "$schema": "./node_modules/knip/schema-jsonc.json",
+  // Run by hand to source an image; docs/IMAGES.md has the steps.
+  "entry": ["scripts/data/{fetch-images,apply-images,gen-credits}.mjs"],
+  "include": ["nsExports", "nsTypes"]
+}

@@ -19,7 +19,7 @@ type Node = Record<string, unknown>;
  * the maker's own hub (andreassonphoto.com), not this site's origin, so the same
  * identity node is referenced identically across every project he builds.
  */
-export const MAKER_PERSON_ID = `${MAKER_URL}/#person`;
+const MAKER_PERSON_ID = `${MAKER_URL}/#person`;
 
 /**
  * Person node for the maker. Its `@id` is the maker's own hub fragment —

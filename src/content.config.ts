@@ -52,7 +52,6 @@ const places = defineCollection({
       era: z.string().optional(),
       hero: image().optional(),
       heroAlt: z.string().optional(),
-      heroCredit: credit.optional(),
       coordinates: z.object({ lat: z.number(), lng: z.number() }).optional(),
       address: z.string().optional(),
       gallery: z

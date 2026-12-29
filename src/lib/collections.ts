@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Locale } from '~/i18n/utils';
 
 /** Locale segment of a glob `id` ("en/grand-bazaar" → "en"). */
-export function entryLocale(id: string): string {
+function entryLocale(id: string): string {
   return id.split('/')[0] ?? '';
 }
 

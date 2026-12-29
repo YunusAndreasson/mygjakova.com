@@ -16,8 +16,8 @@ pnpm dev
 
 Before a pull request:
 
-- `pnpm verify` passes: Biome lint and format, `astro check`, the Vitest tests
-  and the full build. If sharp fails to install on a machine with libvips
+- `pnpm verify` passes: Biome lint and format, `astro check`, knip (nothing
+  unused), the Vitest tests and the full build. If sharp fails to install on a machine with libvips
   installed system-wide, set `SHARP_IGNORE_GLOBAL_LIBVIPS=1` and install again.
 - The build rewrites the icons and share cards in `public/`. Leave them out of
   your commit unless your change is to them.

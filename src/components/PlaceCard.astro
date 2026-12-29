@@ -31,10 +31,8 @@ const href = localizedPath(lang, `/places/${entrySlug(place.id)}`);
         />
       ) : (
         <PlaceholderPlate
-          title={title}
           category={category}
           aspect="4 / 3"
-          label={false}
           transitionName={`place-${entrySlug(place.id)}`}
         />
       )

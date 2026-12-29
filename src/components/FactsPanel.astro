@@ -15,13 +15,10 @@ interface Props {
   title: string;
   facts: Fact[];
   note?: string;
-  /** Optional heading id; defaults to a slug of the title. */
-  id?: string;
 }
 
-const { title, facts, note, id } = Astro.props;
-const headingId =
-  id ?? `facts-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'panel'}`;
+const { title, facts, note } = Astro.props;
+const headingId = `facts-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'panel'}`;
 ---
 
 <aside class="facts" aria-labelledby={headingId}>

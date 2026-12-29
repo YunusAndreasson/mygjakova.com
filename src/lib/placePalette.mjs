@@ -7,7 +7,7 @@
  */
 
 /** Place category → palette name (see PLACE_CATEGORIES in src/content.config.ts). */
-export const CATEGORY_PALETTE = {
+const CATEGORY_PALETTE = {
   bazaar: 'warm',
   bridge: 'warm',
   monument: 'warm',

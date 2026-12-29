@@ -9,7 +9,7 @@ import { type Locale, useTranslations } from '~/i18n/utils';
  * resolves to one entity whichever locale a crawler reads.
  */
 export const MAKER_URL = 'https://andreassonphoto.com';
-export const MAKER_INSTAGRAM = 'https://www.instagram.com/andreasson.photo/';
+const MAKER_INSTAGRAM = 'https://www.instagram.com/andreasson.photo/';
 
 export function makerName(lang: Locale): string {
   return lang === 'sv' ? 'Jonas Andreasson' : 'Yunus Andreasson';

@@ -94,7 +94,7 @@ You need Node 26 and pnpm 11, the versions CI uses.
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev        # http://localhost:4321
-pnpm verify     # Biome, astro check, Vitest and the full build
+pnpm verify     # Biome, astro check, knip, Vitest and the full build
 pnpm ship:dry   # then: the build served and checked as Cloudflare will
 ```
 
