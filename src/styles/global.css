@@ -259,7 +259,9 @@
     border-radius: 2px;
   }
 
-  ::selection {
+  /* Not on <html>, which holds no text of its own. There Chrome works out the style of
+     every element anew each time the root's is touched, as a page change does. */
+  :not(:root)::selection {
     background-color: var(--color-terracotta-500);
     color: var(--color-sand-50);
   }

@@ -42,6 +42,11 @@ const {
 
 const lang = resolveLocale(Astro.currentLocale);
 const dir = getDirection(lang);
+/** The font files worth asking for ahead of everything else (see <Font /> below). */
+const fontPreloads =
+  lang === 'tr'
+    ? [{ subset: 'latin' }, { subset: 'latin-ext', style: 'normal' }]
+    : [{ subset: 'latin' }];
 const t = useTranslations(lang);
 
 const siteName = t('site.name');
@@ -174,10 +179,12 @@ const ld = { '@context': 'https://schema.org', '@graph': ldGraph };
     <!-- Structured data (schema.org) -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
 
-    <!-- Self-hosted fonts (preloaded) -->
-    <Font cssVariable="--ff-display" preload />
-    <Font cssVariable="--ff-serif" preload />
-    <Font cssVariable="--ff-sans" preload />
+    <!-- Self-hosted fonts. Only the files the page's language is set in are preloaded: the
+         latin-ext ones hold the Turkish letters, and elsewhere only a few in names, yet four
+         of them went ahead of the first picture on every page. -->
+    <Font cssVariable="--ff-display" preload={fontPreloads} />
+    <Font cssVariable="--ff-serif" preload={fontPreloads} />
+    <Font cssVariable="--ff-sans" preload={fontPreloads} />
 
     <ClientRouter />
 
