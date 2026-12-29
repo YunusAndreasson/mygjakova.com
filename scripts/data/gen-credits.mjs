@@ -3,10 +3,10 @@
  * from image-manifest.mjs so it never drifts from what the site actually ships.
  * Run: node scripts/data/gen-credits.mjs   (also fine to run in CI before build).
  */
-import { writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { images, timeline, places, about } from './image-manifest.mjs';
+import { images } from './image-manifest.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -16,10 +16,20 @@ const add = (id, where) => {
   if (!usedIn[id]) usedIn[id] = [];
   usedIn[id].push(where);
 };
-for (const [slug, def] of Object.entries(timeline)) add(def.image, `timeline · ${slug}`);
-for (const [slug, gal] of Object.entries(places))
-  for (const item of gal) add(item.image, `place · ${slug}`);
-add(about.image, 'about page');
+const addAll = (path, where) => {
+  const ids = readFileSync(path, 'utf8').matchAll(/assets\/photos\/(\w+)\.jpg/g);
+  for (const id of new Set(Array.from(ids, (m) => m[1]))) add(id, where);
+};
+// The English pages stand for all five languages: a translation shows the same images.
+for (const [coll, label] of [
+  ['timeline', 'timeline'],
+  ['places', 'place'],
+]) {
+  const dir = resolve(root, `src/content/${coll}/en`);
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.md')))
+    addAll(resolve(dir, file), `${label} · ${file.replace(/\.md$/, '')}`);
+}
+addAll(resolve(root, 'src/components/views/AboutView.astro'), 'about page');
 
 const rows = Object.values(images)
   .filter((img) => !img.local) // the site's own photography isn't a Wikimedia source
@@ -56,10 +66,11 @@ ${rows.join('\n')}
 1. Find candidates: \`python3 scripts/data/commons.py search "<query>"\`
 2. Verify licence + author: \`python3 scripts/data/commons.py info "File:<name>"\`
    (only public-domain / CC works are used).
-3. Add a record to \`scripts/data/image-manifest.mjs\` and map it to a timeline
-   entry or place gallery.
+3. Add a record to \`scripts/data/image-manifest.mjs\`.
 4. \`node scripts/data/fetch-images.mjs\` downloads to \`src/assets/photos/\`.
-5. \`node scripts/data/apply-images.mjs\` writes the front-matter (with credit).
+5. Add it to the page in all five languages, with its credit: \`image\`, \`imageAlt\`,
+   \`imageCaption\` and \`imageCredit\` on a timeline entry, an item in \`gallery\` on a
+   place. Copy the shape from a page that has one.
 6. \`node scripts/data/gen-credits.mjs\` regenerates this file.
 `;
 

@@ -183,9 +183,8 @@ regional map, the 1933 *Kanun*). Every image carries **visible attribution**:
 optional `caption` + `credit` on gallery items and `imageCaption`/`imageCredit` on
 timeline (`src/content.config.ts`). Sourcing is **reproducible** via `scripts/data/`:
 `commons.py` (search / licence lookup / download), `image-manifest.mjs` (the single
-source of truth — files + verified attribution + placements), `fetch-images.mjs` →
-`src/assets/photos/`, `apply-images.mjs` (writes front-matter; overwrite-safe), and
-`gen-credits.mjs` → [`docs/IMAGES.md`](docs/IMAGES.md) (the provenance ledger). Hero
+source of truth for files + verified attribution), `fetch-images.mjs` →
+`src/assets/photos/`, and `gen-credits.mjs` → [`docs/IMAGES.md`](docs/IMAGES.md) (the provenance ledger). Hero
 plates on place pages remain original illustrated artwork, not sourced photos.
 
 **SEO & structured data:** the technical baseline (per-locale `<title>`, self-referential
